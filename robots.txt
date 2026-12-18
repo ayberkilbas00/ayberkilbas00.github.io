@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /gizli-oda/
+
+Sitemap: https://ayberkilbas00.github.io/sitemap.xml

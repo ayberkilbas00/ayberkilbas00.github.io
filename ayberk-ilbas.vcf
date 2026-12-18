@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:İlbaş;Ayberk;;;
+FN:Ayberk İlbaş
+NICKNAME:QSGAI
+TITLE:Junior Pentest Uzmanı
+EMAIL;TYPE=INTERNET:ayberk.ilbass@gmail.com
+URL:https://ayberkilbas00.github.io/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/ayberk-ilba%C5%9F-3193b4286/
+X-SOCIALPROFILE;TYPE=github:https://github.com/ayberkilbas00
+X-SOCIALPROFILE;TYPE=hackerone:https://hackerone.com/qsgai
+NOTE:LinkedIn: linkedin.com/in/ayberk-ilbaş · GitHub: github.com/ayberkilbas00 · HackerOne: hackerone.com/qsgai
+END:VCARD

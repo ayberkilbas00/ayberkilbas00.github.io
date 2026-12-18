@@ -2,14 +2,27 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IMnYRl3DIpzdCWvYuFAicpXc6RVL6kGPcyJ9hnVxhiM=' 'sha256-HeKuWhDoCBwpd7V6l/4wb5FOOnqDMVohy2V2NnPNv6M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayberk İlbaş</title>
-<meta name="claude:search" content="Ayberk İlbaş'ın kişisel tanıtım sitesi: junior pentest uzmanı olarak deneyimini, eğitimini, sertifikasını, projelerini, yeteneklerini ve iletişim bilgilerini Türkçe ve İngilizce gösteren tek sayfa. Gece gökyüzünde canlı akan mor, kırmızı ve mavi aurora, kayan yıldızlar, fareyle hareket eden dağ silüetleri, ışıldayan cam kartlar ve kendini çizen altıgen QSGAI amblemiyle animasyonlu olarak tasarlandı. Köşedeki düğmeyle TR ve EN arasında geçilir; altta küçük bir terminal sürprizi var. Portfolyo, özgeçmiş ya da CV sitesi olarak da bilinir.">
+<meta name="claude:search" content="Ayberk İlbaş'ın kişisel tanıtım sitesi: junior pentest uzmanı olarak deneyimini, eğitimini, sertifikasını, projelerini, yeteneklerini ve iletişim bilgilerini Türkçe ve İngilizce gösteren tek sayfa. Gece gökyüzünde canlı akan mor, kırmızı ve mavi aurora, kayan yıldızlar, fareyle hareket eden dağ silüetleri, ışıldayan cam kartlar ve kendini çizen altıgen QSGAI amblemiyle animasyonlu olarak tasarlandı. Köşedeki düğmeyle TR ve EN arasında geçilir; altta küçük bir terminal sürprizi, gizli bir mini CTF, yazılar bölümü ve QR kodlu dijital kartvizit var. Portfolyo, özgeçmiş ya da CV sitesi olarak da bilinir.">
 <meta name="description" content="Ayberk İlbaş, Junior Pentest Uzmanı. Web uygulama güvenliği, bug bounty ve yapay zekâ projeleri.">
 <meta name="theme-color" content="#08061a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ayberk İlbaş">
 <meta property="og:description" content="Junior Pentest Uzmanı · Junior Penetration Tester">
+<meta property="og:url" content="https://ayberkilbas00.github.io/">
+<meta property="og:site_name" content="Ayberk İlbaş">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ayberkilbas00.github.io/og-kart.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ayberk İlbaş, Junior Pentest Uzmanı: aurora ışıklı gece gökyüzünde isim ve QSGAI amblemi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ayberkilbas00.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c3b3ff'/%3E%3Cstop offset='1' stop-color='%23ff4f78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%2308061a'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-linejoin='round' stroke-linecap='round' transform='translate(11.5 5.5) scale(.77)'%3E%3Cpath stroke-width='6' d='M50 3.7 96.8 30.7 96.8 84.7 50 111.7 3.2 84.7 3.2 30.7Z'/%3E%3Cpath stroke-width='11' d='M50 33.7 70.8 45.7 70.8 69.7 50 81.7 29.2 69.7 29.2 45.7Z'/%3E%3Cpath stroke-width='11' d='M60 72 77 89'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,11 +278,42 @@ h1.shine{background:linear-gradient(100deg,var(--ink) 0 38%,#ffc2d1 45%,#fff 50%
 .rv .in .step:nth-of-type(2) b::after{animation:ring 2.6s ease-out 2.2s infinite}
 }
 @media print{#sky,.cglow,.iov,.term{display:none!important}[data-r],[data-h],h1,.ev{opacity:1!important;translate:none!important;animation:none!important}}
+@media (max-width:1040px){.nav a{padding:0 8px;font-size:14px}}
+@media (max-width:860px){.nav{display:none}.lang{margin-left:auto}}
+.sec{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px}
+.sec svg{width:16px;height:16px;flex:none;color:var(--vio2)}
+.sec a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.sec a:hover{color:var(--ink);text-decoration-color:var(--vio2)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;margin-top:36px}
+.wgrid .ghost{min-height:210px}
+.post{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,3vw,30px);color:inherit;text-decoration:none}
+.post h3{font-size:22px;line-height:1.25}
+.post p{margin:0;color:var(--soft);font-size:15px}
+.post .chips{margin-top:auto;padding-top:6px}
+.post .more{display:inline-flex;align-items:center;gap:6px;color:var(--rose2);font-weight:600;font-size:15px}
+.post .more svg{width:16px;height:16px}
+.kart{width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--line2);border-radius:26px;background:#0d0a26;color:var(--ink);box-shadow:0 40px 100px -30px #000,0 0 70px -24px rgba(155,123,255,.6);overflow:auto}
+.kart::backdrop{background:rgba(5,3,18,.74)}
+.kin{display:grid;justify-items:center;gap:12px;padding:34px 24px 26px;text-align:center}
+.kin .mark{width:40px;height:46px}
+.kin h2{font-size:28px}
+.kin .role{margin:0;font-size:17px}
+.qr{width:min(230px,62vw);margin:8px 0 4px;padding:12px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 18px 50px -18px rgba(255,79,120,.55)}
+.qr svg{display:block;width:100%;height:auto}
+.kin .hint{margin:0;color:var(--mute);font-size:15px}
+.kin .cta{justify-content:center;margin-top:8px}
+.kx{position:absolute;top:10px;right:10px}
+.kart:focus-visible,.kart :focus-visible{outline:2px solid var(--vio2);outline-offset:3px}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@media (prefers-reduced-motion:no-preference){.kart[open]{animation:pop .5s cubic-bezier(.2,.8,.2,1)}}
+.tout .ok{color:#a7f3c9}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ayberk İlbaş","alternateName":"QSGAI","jobTitle":"Junior Penetration Tester","url":"https://ayberkilbas00.github.io/","email":"mailto:ayberk.ilbass@gmail.com","sameAs":["https://github.com/ayberkilbas00","https://www.linkedin.com/in/ayberk-ilba%C5%9F-3193b4286/","https://hackerone.com/qsgai"],"knowsAbout":["Penetration testing","Web application security","Bug bounty","OSINT"]}</script>
 <script>try{var d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("ai-intro"))d.classList.add("ov")}catch(e){}</script>
 </head>
 <body>
+<!-- Merhaba meraklı ziyaretçi! 1. bayrak: QSGAI{kaynak_kodu_okuyan_kazanir} · Hello, curious visitor! That was flag 1. Terminal: Ctrl + ` and then type ctf -->
 <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
 
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -292,6 +336,10 @@ h1.shine{background:linear-gradient(100deg,var(--ink) 0 38%,#ffc2d1 45%,#fff 50%
 <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.8 5.8a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.5-.5-.5-2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4" width="17" height="6.5" rx="1.8"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.8"/><path d="M7.5 7.25h.01M7.5 16.75h.01M11 7.25h6M11 16.75h6"/></g></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></g></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v.01M14 20h.01M17 17v3h3M20 17v.01"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></g></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></g></symbol>
 </svg>
 
 <header class="top">
@@ -300,6 +348,7 @@ h1.shine{background:linear-gradient(100deg,var(--ink) 0 38%,#ffc2d1 45%,#fff 50%
 <a href="#about" data-i18n="nav.about">Hakkımda</a>
 <a href="#journey" data-i18n="nav.journey">Deneyim</a>
 <a href="#projects" data-i18n="nav.projects">Projeler</a>
+<a href="#writing" data-i18n="nav.writing">Yazılar</a>
 <a href="#skills" data-i18n="nav.skills">Yetenekler</a>
 <a href="#contact" data-i18n="nav.contact">İletişim</a>
 </nav>
@@ -482,6 +531,23 @@ h1.shine{background:linear-gradient(100deg,var(--ink) 0 38%,#ffc2d1 45%,#fff 50%
 </div>
 </section>
 
+<section class="band glow" id="writing" style="--gx:18%;--gy:22%;--hx:88%;--hy:82%">
+<div class="wrap">
+<h2 data-i18n="w.h">Yazılar</h2>
+<p class="sub" data-i18n="w.lead">CTF çözümleri, laboratuvar notları ve öğrendiklerim.</p>
+<div class="wgrid">
+<div id="wposts" style="display:contents"></div>
+<div class="ghost tilt">
+<div>
+<svg aria-hidden="true"><use href="#i-pen"/></svg>
+<h3 data-i18n="w.next.h">İlk yazı yolda</h3>
+<p data-i18n="w.next.p">Yakında burada CTF çözümleri ve laboratuvar notları olacak.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
 <section class="band glow" id="skills" style="--gx:12%;--gy:25%;--hx:90%;--hy:80%">
 <div class="wrap">
 <h2 data-i18n="skills.h">Yetenekler ve araçlar</h2>
@@ -498,6 +564,7 @@ h1.shine{background:linear-gradient(100deg,var(--ink) 0 38%,#ffc2d1 45%,#fff 50%
 <div class="cta">
 <a class="btn pri" href="mailto:ayberk.ilbass@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="contact.mail">E-posta gönder</span></a>
 <button class="btn" type="button" id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="contact.copy">Kopyala</span></button>
+<button class="btn" type="button" id="kart-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-qr"/></svg><span data-i18n="contact.card">Kartvizit</span></button>
 </div>
 </div>
 <ul class="clinks">
@@ -512,6 +579,7 @@ h1.shine{background:linear-gradient(100deg,var(--ink) 0 38%,#ffc2d1 45%,#fff 50%
 <footer>
 <div class="wrap">
 <span>© 2026 Ayberk İlbaş · QSGAI</span>
+<span class="sec"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="sec.badge">Çerez yok · Sıkı CSP</span><span aria-hidden="true">·</span><a href=".well-known/security.txt">security.txt</a></span>
 <span class="fbtns"><button class="egg" type="button" id="term-open" aria-label="Terminali aç" data-i18n-aria="topen" aria-expanded="false" aria-controls="term" title="Ctrl + `"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4M12 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="egg" type="button" id="egg" aria-label="Sürpriz" data-i18n-aria="egg">2914</button></span>
 </div>
 </footer>
@@ -525,6 +593,20 @@ h1.shine{background:linear-gradient(100deg,var(--ink) 0 38%,#ffc2d1 45%,#fff 50%
 <div class="tout" id="term-out" aria-live="polite"></div>
 <form class="tin" id="term-form"><label class="sr" for="term-cmd" data-i18n="tcmd">Komut</label><span aria-hidden="true">❯</span><input id="term-cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
 </div>
+<dialog class="kart" id="kart" aria-labelledby="kart-h">
+<div class="kin">
+<button type="button" class="tx kx" id="kart-x" aria-label="Kartviziti kapat" data-i18n-aria="kclose"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<svg class="mark" aria-hidden="true"><use href="#q"/></svg>
+<h2 id="kart-h">Ayberk İlbaş</h2>
+<p class="role" data-i18n="hero.role">Junior Pentest Uzmanı</p>
+<div class="qr"><svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="Siteye giden QR kod" data-i18n-aria="kqr"><path fill="#12092e" d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h6v1h-6zM22 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM15 7h2v1h-2zM18 7h2v1h-2zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM14 8h3v1h-3zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h4v1h-4zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h2v1h-2zM15 11h1v1h-1zM19 11h4v1h-4zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM13 12h5v1h-5zM19 12h1v1h-1zM21 12h4v1h-4zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h2v1h-2zM4 13h2v1h-2zM9 13h1v1h-1zM17 13h3v1h-3zM23 13h1v1h-1zM26 13h3v1h-3zM32 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM12 14h4v1h-4zM17 14h1v1h-1zM20 14h3v1h-3zM24 14h1v1h-1zM30 14h2v1h-2zM4 15h2v1h-2zM7 15h3v1h-3zM12 15h2v1h-2zM20 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM32 15h1v1h-1zM4 16h7v1h-7zM14 16h3v1h-3zM18 16h2v1h-2zM21 16h1v1h-1zM24 16h1v1h-1zM29 16h2v1h-2zM5 17h2v1h-2zM8 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h2v1h-2zM26 17h1v1h-1zM30 17h3v1h-3zM5 18h1v1h-1zM9 18h3v1h-3zM13 18h1v1h-1zM16 18h2v1h-2zM19 18h2v1h-2zM23 18h2v1h-2zM28 18h1v1h-1zM30 18h3v1h-3zM4 19h1v1h-1zM6 19h1v1h-1zM8 19h2v1h-2zM12 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h2v1h-2zM26 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM5 20h2v1h-2zM9 20h3v1h-3zM14 20h3v1h-3zM18 20h2v1h-2zM22 20h1v1h-1zM25 20h1v1h-1zM27 20h3v1h-3zM31 20h1v1h-1zM6 21h2v1h-2zM11 21h1v1h-1zM13 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h3v1h-3zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h3v1h-3zM16 22h5v1h-5zM24 22h5v1h-5zM30 22h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM14 23h2v1h-2zM17 23h6v1h-6zM24 23h2v1h-2zM27 23h2v1h-2zM30 23h1v1h-1zM5 24h2v1h-2zM8 24h3v1h-3zM13 24h18v1h-18zM12 25h5v1h-5zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM12 26h3v1h-3zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h4v1h-4zM17 27h3v1h-3zM24 27h1v1h-1zM28 27h2v1h-2zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM21 28h2v1h-2zM24 28h5v1h-5zM30 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h1v1h-1zM19 29h2v1h-2zM25 29h1v1h-1zM28 29h2v1h-2zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM18 30h1v1h-1zM21 30h3v1h-3zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h2v1h-2zM19 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h4v1h-4zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM15 32h1v1h-1zM19 32h1v1h-1zM22 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg></div>
+<p class="hint" data-i18n="k.hint">Telefonunun kamerasıyla tara ya da beni rehberine ekle.</p>
+<div class="cta">
+<a class="btn pri" href="ayberk-ilbas.vcf"><svg aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="k.add">Rehbere ekle</span></a>
+<button class="btn" type="button" id="kart-share"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="k.share" aria-live="polite">Linki paylaş</span></button>
+</div>
+</div>
+</dialog>
 <canvas id="fx" hidden></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -585,11 +667,23 @@ const EN = {
   "aria:egg": "Surprise",
   "aria:topen": "Open terminal",
   "aria:tclose": "Close terminal",
-  "tcmd": "Command"
+  "tcmd": "Command",
+  "nav.writing": "Writing",
+  "w.h": "Writing",
+  "w.lead": "CTF write-ups, lab notes and things I've learned.",
+  "w.next.h": "First post on its way",
+  "w.next.p": "CTF write-ups and lab notes will show up here soon.",
+  "contact.card": "Contact card",
+  "sec.badge": "No cookies · Strict CSP",
+  "k.hint": "Scan it with your phone's camera or add me to your contacts.",
+  "k.add": "Add to contacts",
+  "k.share": "Share link",
+  "aria:kclose": "Close contact card",
+  "aria:kqr": "QR code linking to this site"
 };
 const MSG = {
-  tr: { copied: "Kopyalandı", selected: "Seçildi, kopyalayabilirsin", toast: "Gizli sayıyı buldun: 2914" },
-  en: { copied: "Copied", selected: "Selected, ready to copy", toast: "You found the secret number: 2914" }
+  tr: { copied: "Kopyalandı", selected: "Seçildi, kopyalayabilirsin", toast: "Gizli sayıyı buldun: 2914", link: "Link kopyalandı" },
+  en: { copied: "Copied", selected: "Selected, ready to copy", toast: "You found the secret number: 2914", link: "Link copied" }
 };
 
 const XP = [
@@ -629,11 +723,14 @@ let lang = "tr";
 let boostT = -1e9;
 const hooks = [];
 const item = x => `<li${x.now ? ' class="ev cur"' : ' class="ev"'}><p class="when">${esc(L(x.d, lang))}</p><h4>${esc(L(x.t, lang))}</h4><p class="org">${esc(L(x.o, lang))}</p>${x.p ? `<p class="d">${esc(L(x.p, lang))}</p>` : ""}</li>`;
+const POSTS = [];
+const post = p => `<a class="glass post tilt" href="${esc(p.u)}"><p class="when">${esc(L(p.d, lang))}</p><h3>${esc(L(p.t, lang))}</h3><p>${esc(L(p.s, lang))}</p><ul class="chips">${p.g.map(g => `<li>${esc(g)}</li>`).join("")}</ul><span class="more">${lang === "en" ? "Read" : "Oku"}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>`;
 const render = () => {
   $("#xp").innerHTML = XP.map(item).join("");
   $("#edu").innerHTML = EDU.map(x => item(x).replace(' class="ev"', "")).join("");
   $("#courses").innerHTML = COURSES.map((c, i) => `<li style="--i:${i}">${esc(L(c, lang))}</li>`).join("");
   $("#sk").innerHTML = SKILLS.map(g => `<div class="glass tilt"><h3><span class="ico"><svg aria-hidden="true"><use href="#${g.i}"/></svg></span>${esc(L(g.h, lang))}</h3><ul class="chips">${g.s.map((s, i) => `<li style="--i:${i}">${esc(L(s, lang))}</li>`).join("")}</ul></div>`).join("");
+  $("#wposts").innerHTML = POSTS.map(post).join("");
   hooks.forEach(f => f());
 };
 const setLang = l => {
@@ -692,8 +789,8 @@ copyBtn.addEventListener("click", async () => {
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const toastEl = $("#toast");
 let toastTimer = 0;
-const toast = () => {
-  toastEl.textContent = MSG[lang].toast;
+const toast = t => {
+  toastEl.textContent = t || MSG[lang].toast;
   toastEl.classList.add("on");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove("on"), 2800);
@@ -816,7 +913,7 @@ if (root.classList.contains("ov") && motion()) {
 
 if (motion()) {
   root.classList.add("rv");
-  const SEL = "#about h2, .about .big, .about .big + p, .glass.now, #journey h2, .cols > .glass, .side > .glass, #projects h2, .feat, .ghost, #skills h2, #sk > .glass, .contact";
+  const SEL = "#about h2, .about .big, .about .big + p, .glass.now, #journey h2, .cols > .glass, .side > .glass, #projects h2, .feat, .ghost, #writing h2, #writing .sub, #skills h2, #sk > .glass, .contact";
   const revealer = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add("in");
@@ -1116,10 +1213,14 @@ const tout = $("#term-out");
 const tin = $("#term-cmd");
 const topen = $("#term-open");
 const TT = {
-  tr: { hi: "Merhaba! Komutları görmek için yardım yaz.", help: "Komutlar: hakkımda · projeler · iletişim · 2914 · temizle · çık", about: "Ben Ayberk, junior pentest uzmanıyım. Web uygulamalarına saldırgan gözüyle bakıyor, bug bounty yapıyor ve yapay zekâ projeleri geliştiriyorum.", proj: "Atöyle 2914: Münih'teki bir bisiklet atölyesinin sitesi.", next: "Sıradaki proje yolda.", mail: "E-posta:", fw: "Havai fişekler geliyor!", unk: "Bunu bilmiyorum. yardım yazmayı dene.", ph: "bir komut yaz" },
-  en: { hi: "Hi! Type help to see the commands.", help: "Commands: about · projects · contact · 2914 · clear · exit", about: "I'm Ayberk, a junior penetration tester. I look at web apps through an attacker's eyes, hunt bugs and build AI projects.", proj: "Atöyle 2914: the website of a bike workshop in Munich.", next: "The next project is on its way.", mail: "Email:", fw: "Fireworks incoming!", unk: "I don't know that one. Try help.", ph: "type a command" }
+  tr: { hi: "Merhaba! Komutları görmek için yardım yaz.", help: "Komutlar: hakkımda · projeler · yazılar · iletişim · kartvizit · güvenlik · ctf · 2914 · temizle · çık", about: "Ben Ayberk, junior pentest uzmanıyım. Web uygulamalarına saldırgan gözüyle bakıyor, bug bounty yapıyor ve yapay zekâ projeleri geliştiriyorum.", proj: "Atöyle 2914: Münih'teki bir bisiklet atölyesinin sitesi.", next: "Sıradaki proje yolda.", writing: "İlk yazılar hazırlanıyor. Bölüme buradan bakabilirsin:", wlink: "Yazılar", mail: "E-posta:", sec: "Bu sitede çerez ve izleyici yok. Sıkı bir içerik güvenlik politikası (CSP) yalnızca sitenin kendi betiklerinin çalışmasına izin veriyor. Bir açık bulursan:", card: "Kartvizit açılıyor.", fw: "Havai fişekler geliyor!", unk: "Bunu bilmiyorum. yardım yazmayı dene.", ph: "bir komut yaz", ctf: "Bu sitede 4 bayrak saklı. Biçim: QSGAI{...}. Bulduğun bayrağı \"bayrak QSGAI{...}\" diye yaz. Takılırsan: ipucu", score: "Bulunan bayraklar:", hints: ["Sayfanın kaynak koduna hiç baktın mı?", "Tarayıcının geliştirici araçlarında biri seninle konuşuyor.", "Arama motorlarına \"buraya bakma\" denen yerler de vardır.", "Bu terminalde de gizli dosyalar olabilir."], usage: "Kullanım: bayrak QSGAI{...}", ok: "Doğru bayrak!", dup: "Bunu zaten bulmuştun.", bad: "Bu bir bayrak değil. Tekrar dene.", all: "Tebrikler, dört bayrağın hepsini buldun! Hangi sırayla bulduğunu merak ediyorum, bana yaz:", allToast: "Tüm bayrakları buldun!", nocrypto: "Bu tarayıcı bayrakları doğrulayamıyor.", nofile: "böyle bir dosya yok" },
+  en: { hi: "Hi! Type help to see the commands.", help: "Commands: about · projects · writing · contact · card · security · ctf · 2914 · clear · exit", about: "I'm Ayberk, a junior penetration tester. I look at web apps through an attacker's eyes, hunt bugs and build AI projects.", proj: "Atöyle 2914: the website of a bike workshop in Munich.", next: "The next project is on its way.", writing: "The first posts are being written. Have a look at the section:", wlink: "Writing", mail: "Email:", sec: "No cookies or trackers here. A strict Content Security Policy only lets the site's own scripts run. Found a vulnerability?", card: "Opening the contact card.", fw: "Fireworks incoming!", unk: "I don't know that one. Try help.", ph: "type a command", ctf: "There are 4 flags hidden on this site. Format: QSGAI{...}. Submit one with \"flag QSGAI{...}\". Stuck? Type hint", score: "Flags found:", hints: ["Have you looked at the page source?", "Someone is talking to you in the browser's developer tools.", "Some places are off-limits for search engines.", "This terminal may have hidden files too."], usage: "Usage: flag QSGAI{...}", ok: "Correct flag!", dup: "You already found that one.", bad: "That's not a flag. Try again.", all: "Congratulations, you found all four flags! I'd love to hear in which order, write to me:", allToast: "You found every flag!", nocrypto: "This browser can't check flags.", nofile: "no such file" }
 };
-const CMDS = { help: ["yardim", "help", "?"], about: ["hakkimda", "about", "whoami"], proj: ["projeler", "projects"], contact: ["iletisim", "contact"], fw: ["2914"], clear: ["temizle", "clear"], exit: ["cik", "exit", "kapat", "close"] };
+const CMDS = { help: ["yardim", "help", "?"], about: ["hakkimda", "about", "whoami"], proj: ["projeler", "projects"], writing: ["yazilar", "writing", "blog"], contact: ["iletisim", "contact"], card: ["kartvizit", "card", "vcard"], sec: ["guvenlik", "security"], ctf: ["ctf"], hint: ["ipucu", "hint"], fw: ["2914"], clear: ["temizle", "clear", "cls"], exit: ["cik", "exit", "kapat", "close"], ls: ["ls", "dir"], lsa: ["ls -a", "ls -la", "ls -al", "dir /a"] };
+const FILES = "hakkimda.txt  iletisim.txt  projeler/  yazilar/";
+const FLAGS = ["9c77807a872318fd43bc9fa969d709215dca00fbd859da63bd76f9dda51a61c5", "3a0bb5524d998b7c0125c69beac987a5990828274aad7aadf9e572d60018542f", "5ad3b852478646e8961fe59b86f40044cbd6b9518305db1d2349374cbb890070", "4864e90b8c44f0299519f010e1e78b428a04edae03aa7362594467997906f146"];
+let found = [];
+try { found = [...new Set(JSON.parse(localStorage.getItem("ai-ctf") || "[]"))].filter(i => FLAGS[i]); } catch (e) {}
 const norm = s => s.trim().toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/[çğöşü]/g, c => ({ "ç": "c", "ğ": "g", "ö": "o", "ş": "s", "ü": "u" })[c]);
 const out = (cls, ...parts) => {
   const p = document.createElement("p");
@@ -1132,7 +1233,7 @@ const anchor = (href, text) => {
   const a = document.createElement("a");
   a.href = href;
   a.textContent = text;
-  if (!href.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
+  if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
   return a;
 };
 let termTimer = 0;
@@ -1151,22 +1252,65 @@ const closeTerm = () => {
   termTimer = setTimeout(() => { term.hidden = true; }, motion() ? 320 : 0);
   topen.focus();
 };
-const exec = raw => {
-  const k = norm(raw);
-  if (!k) return;
+const contactLines = () => {
+  out("", TT[lang].mail, " ", anchor("mailto:ayberk.ilbass@gmail.com", "ayberk.ilbass@gmail.com"));
+  out("", anchor("https://www.linkedin.com/in/ayberk-ilba%C5%9F-3193b4286/", "LinkedIn"), " · ", anchor("https://github.com/ayberkilbas00", "GitHub"), " · ", anchor("https://hackerone.com/qsgai?type=user", "HackerOne"));
+};
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const checkFlag = async v => {
   const m = TT[lang];
+  if (!v) return out("", m.usage);
+  if (!(window.crypto && crypto.subtle)) return out("", m.nocrypto);
+  const i = FLAGS.indexOf(await sha(v.trim().toLowerCase()));
+  if (i < 0) return out("", m.bad);
+  if (found.includes(i)) return out("", m.dup);
+  found.push(i);
+  try { localStorage.setItem("ai-ctf", JSON.stringify(found)); } catch (e) {}
+  out("ok", `${m.ok} ${found.length}/${FLAGS.length}`);
+  if (found.length === FLAGS.length) {
+    out("", m.all, " ", anchor("mailto:ayberk.ilbass@gmail.com", "ayberk.ilbass@gmail.com"));
+    boom();
+    toast(m.allToast);
+  }
+};
+const catFile = f => {
+  const m = TT[lang];
+  const k = norm(f);
+  if (k === ".bayrak") out("", "UVNHQUl7YmFzZTY0X3NpZnJlbGVtZV9kZWdpbGRpcn0=");
+  else if (k === "hakkimda.txt") out("", m.about);
+  else if (k === "iletisim.txt") contactLines();
+  else out("", `cat: ${f || "?"}: ${m.nofile}`);
+};
+const exec = raw => {
+  const t = raw.trim();
+  if (!t) return;
+  const m = TT[lang];
+  const words = t.split(/\s+/);
+  const head = norm(words[0]);
+  const arg = words.slice(1).join(" ");
+  out("cmd", t);
+  if (head === "bayrak" || head === "flag") { checkFlag(arg); return; }
+  if (head === "cat" || head === "type") { catFile(arg); return; }
+  const k = norm(t);
   const id = Object.keys(CMDS).find(key => CMDS[key].includes(k));
-  out("cmd", raw.trim());
   if (id === "help") out("", m.help);
   else if (id === "about") out("", m.about);
   else if (id === "proj") { out("", m.proj, " ", anchor("https://ayberkilbas00.github.io/atoyle-2914/", "ayberkilbas00.github.io/atoyle-2914")); out("", m.next); }
-  else if (id === "contact") {
-    out("", m.mail, " ", anchor("mailto:ayberk.ilbass@gmail.com", "ayberk.ilbass@gmail.com"));
-    out("", anchor("https://www.linkedin.com/in/ayberk-ilba%C5%9F-3193b4286/", "LinkedIn"), " · ", anchor("https://github.com/ayberkilbas00", "GitHub"), " · ", anchor("https://hackerone.com/qsgai?type=user", "HackerOne"));
+  else if (id === "writing") out("", m.writing, " ", anchor("#writing", m.wlink));
+  else if (id === "contact") contactLines();
+  else if (id === "card") { out("", m.card); openKart(); }
+  else if (id === "sec") out("", m.sec, " ", anchor(".well-known/security.txt", "security.txt"));
+  else if (id === "ctf") { out("", m.ctf); out("", `${m.score} ${found.length}/${FLAGS.length}`); }
+  else if (id === "hint") {
+    const left = FLAGS.map((_, i) => i).filter(i => !found.includes(i));
+    if (left.length) left.forEach(i => out("", `${i + 1}. ${m.hints[i]}`));
+    else out("", m.all, " ", anchor("mailto:ayberk.ilbass@gmail.com", "ayberk.ilbass@gmail.com"));
   }
   else if (id === "fw") { out("", m.fw); boom(); }
   else if (id === "clear") tout.textContent = "";
   else if (id === "exit") closeTerm();
+  else if (id === "ls") out("", FILES);
+  else if (id === "lsa") out("", ".  ..  .bayrak  " + FILES);
   else out("", m.unk);
 };
 topen.addEventListener("click", () => { if (term.hidden) openTerm(); else closeTerm(); });
@@ -1182,6 +1326,31 @@ addEventListener("keydown", e => {
   if (e.ctrlKey && (e.code === "Backquote" || e.key === "`")) { e.preventDefault(); if (term.hidden) openTerm(); else closeTerm(); }
 });
 hooks.push(() => { tin.placeholder = TT[lang].ph; });
+
+const kart = $("#kart");
+const openKart = () => {
+  if (kart.open) return;
+  if (typeof kart.showModal === "function") kart.showModal();
+  else kart.setAttribute("open", "");
+};
+$("#kart-open").addEventListener("click", openKart);
+$("#kart-x").addEventListener("click", () => kart.close());
+kart.addEventListener("click", e => { if (e.target === kart) kart.close(); });
+let shareTimer = 0;
+$("#kart-share").addEventListener("click", async () => {
+  const url = "https://ayberkilbas00.github.io/";
+  if (navigator.share) {
+    try { await navigator.share({ title: "Ayberk İlbaş", text: lang === "en" ? EN["hero.role"] : TR["hero.role"], url }); } catch (e) {}
+    return;
+  }
+  const label = $("#kart-share span");
+  try { await navigator.clipboard.writeText(url); label.textContent = MSG[lang].link; } catch (e) { label.textContent = "ayberkilbas00.github.io"; }
+  clearTimeout(shareTimer);
+  shareTimer = setTimeout(() => { label.textContent = lang === "en" ? EN["k.share"] : TR["k.share"]; }, 2600);
+});
+
+console.log("%cQSGAI", "font:700 30px Sora,Inter,sans-serif;color:#ff8fab");
+console.log("Merhaba meraklı ziyaretçi! 2. bayrak: QSGAI{konsolu_acmayi_bilirsin}\nHello, curious visitor! Flag 2: QSGAI{konsolu_acmayi_bilirsin}\nTerminal: Ctrl + `  ->  ctf");
 }
 </script>
 </body>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+PifgLOX0Aaic2/OqIlxKXFqLnJfOx46KM0411JrZB8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Gizli oda · Ayberk İlbaş</title>
+<meta name="theme-color" content="#08061a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ff;--soft:#cfc8ea;--vio2:#c3b3ff}
+*{box-sizing:border-box}
+html{background:#08061a}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:40px 16px;font:400 17px/1.65 "Inter",system-ui,sans-serif;color:var(--ink);background:radial-gradient(70% 45% at 22% 14%,rgba(255,79,120,.26),transparent 70%),radial-gradient(60% 40% at 80% 10%,rgba(91,157,255,.2),transparent 70%),radial-gradient(85% 50% at 50% 0%,rgba(155,123,255,.3),transparent 75%),linear-gradient(#120a32,#08061a 62%);overflow-x:clip}
+main{width:min(560px,100%);text-align:center}
+main>svg{width:84px;height:auto}
+h1{margin:18px 0 10px;font:600 clamp(30px,7vw,40px)/1.1 "Sora","Inter",sans-serif}
+p{margin:0 0 14px;color:var(--soft)}
+b{color:var(--ink)}
+.flag{display:block;margin:24px auto;padding:16px 18px;border:1px solid rgba(255,143,171,.45);border-radius:16px;background:rgba(20,12,48,.82);font:600 17px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;color:#ffd0db;overflow-wrap:anywhere;user-select:all}
+a{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.26);color:var(--ink);text-decoration:none;font-weight:600}
+a:hover{background:rgba(255,255,255,.1)}
+a:focus-visible{outline:2px solid var(--vio2);outline-offset:3px}
+[data-l]{display:none}
+html[lang=tr] [data-l=tr],html[lang=en] [data-l=en]{display:block}
+html[lang=tr] a[data-l=tr],html[lang=en] a[data-l=en]{display:inline-flex}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 100 115.47" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b3ff"/><stop offset=".55" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff4f78"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="3" d="M50 3.7 96.8 30.7 96.8 84.7 50 111.7 3.2 84.7 3.2 30.7Z"/><path stroke-width="8" d="M50 33.7 70.8 45.7 70.8 69.7 50 81.7 29.2 69.7 29.2 45.7Z"/><path stroke-width="8" d="M60 72 77 89"/></g></svg>
+<div data-l="tr">
+<h1>Gizli oda</h1>
+<p>Arama motorlarına "buraya bakma" dediğim yeri buldun. robots.txt botlara nereye girmemeleri gerektiğini söyler, ama bunu herkesin okuyabileceği şekilde söyler.</p>
+<p>3. bayrak senin:</p>
+</div>
+<div data-l="en">
+<h1>The secret room</h1>
+<p>You found the place I asked search engines to skip. robots.txt tells crawlers where not to go, but anyone can read it.</p>
+<p>Flag number 3 is yours:</p>
+</div>
+<code class="flag">QSGAI{robots_txt_her_seyi_anlatir}</code>
+<p data-l="tr">Ana sayfadaki terminale şöyle gir: <b>bayrak QSGAI{...}</b></p>
+<p data-l="en">Submit it in the terminal on the home page: <b>flag QSGAI{...}</b></p>
+<a href="../" data-l="tr">Ana sayfaya dön</a>
+<a href="../" data-l="en">Back to the home page</a>
+</main>
+<script>try{var l=localStorage.getItem("ai-site-lang");if(l==="en"||(!l&&!(navigator.language||"").toLowerCase().startsWith("tr")))document.documentElement.lang="en"}catch(e){}</script>
+</body>
+</html>
