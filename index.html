@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IMnYRl3DIpzdCWvYuFAicpXc6RVL6kGPcyJ9hnVxhiM=' 'sha256-HeKuWhDoCBwpd7V6l/4wb5FOOnqDMVohy2V2NnPNv6M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IMnYRl3DIpzdCWvYuFAicpXc6RVL6kGPcyJ9hnVxhiM=' 'sha256-mpb2yOgK8lxAOA5XxjjeskRd1PVm7yzSuaAGYYGBGKM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayberk İlbaş</title>
@@ -540,8 +540,8 @@ h1.shine{background:linear-gradient(100deg,var(--ink) 0 38%,#ffc2d1 45%,#fff 50%
 <div class="ghost tilt">
 <div>
 <svg aria-hidden="true"><use href="#i-pen"/></svg>
-<h3 data-i18n="w.next.h">İlk yazı yolda</h3>
-<p data-i18n="w.next.p">Yakında burada CTF çözümleri ve laboratuvar notları olacak.</p>
+<h3 data-i18n="w.next.h">Sıradaki yazı yolda</h3>
+<p data-i18n="w.next.p">Yakında CTF çözümleri ve laboratuvar notları da gelecek.</p>
 </div>
 </div>
 </div>
@@ -671,8 +671,8 @@ const EN = {
   "nav.writing": "Writing",
   "w.h": "Writing",
   "w.lead": "CTF write-ups, lab notes and things I've learned.",
-  "w.next.h": "First post on its way",
-  "w.next.p": "CTF write-ups and lab notes will show up here soon.",
+  "w.next.h": "Next post on its way",
+  "w.next.p": "CTF write-ups and lab notes are coming soon too.",
   "contact.card": "Contact card",
   "sec.badge": "No cookies · Strict CSP",
   "k.hint": "Scan it with your phone's camera or add me to your contacts.",
@@ -723,8 +723,11 @@ let lang = "tr";
 let boostT = -1e9;
 const hooks = [];
 const item = x => `<li${x.now ? ' class="ev cur"' : ' class="ev"'}><p class="when">${esc(L(x.d, lang))}</p><h4>${esc(L(x.t, lang))}</h4><p class="org">${esc(L(x.o, lang))}</p>${x.p ? `<p class="d">${esc(L(x.p, lang))}</p>` : ""}</li>`;
-const POSTS = [];
-const post = p => `<a class="glass post tilt" href="${esc(p.u)}"><p class="when">${esc(L(p.d, lang))}</p><h3>${esc(L(p.t, lang))}</h3><p>${esc(L(p.s, lang))}</p><ul class="chips">${p.g.map(g => `<li>${esc(g)}</li>`).join("")}</ul><span class="more">${lang === "en" ? "Read" : "Oku"}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>`;
+const POSTS = [
+  { u: "yazilar/bu-site-nasil-korunuyor/", l: "tr", d: ["18 Aralık 2026", "18 December 2026"], t: ["Bu site nasıl korunuyor?", "How is this site protected?"], s: ["CSP, security.txt ve GitHub Pages'in sınırları: kendi siteme uyguladığım güvenlik ayarları.", "CSP, security.txt and the limits of GitHub Pages: the security settings I use on my own site."], g: ["CSP", "security.txt", "GitHub Pages"] }
+];
+const inTr = p => lang === "en" && p.l === "tr" ? " · in Turkish" : "";
+const post = p => `<a class="glass post tilt" href="${esc(p.u)}"><p class="when">${esc(L(p.d, lang) + inTr(p))}</p><h3>${esc(L(p.t, lang))}</h3><p>${esc(L(p.s, lang))}</p><ul class="chips">${p.g.map(g => `<li>${esc(g)}</li>`).join("")}</ul><span class="more">${lang === "en" ? "Read" : "Oku"}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>`;
 const render = () => {
   $("#xp").innerHTML = XP.map(item).join("");
   $("#edu").innerHTML = EDU.map(x => item(x).replace(' class="ev"', "")).join("");
@@ -913,7 +916,7 @@ if (root.classList.contains("ov") && motion()) {
 
 if (motion()) {
   root.classList.add("rv");
-  const SEL = "#about h2, .about .big, .about .big + p, .glass.now, #journey h2, .cols > .glass, .side > .glass, #projects h2, .feat, .ghost, #writing h2, #writing .sub, #skills h2, #sk > .glass, .contact";
+  const SEL = "#about h2, .about .big, .about .big + p, .glass.now, #journey h2, .cols > .glass, .side > .glass, #projects h2, .feat, .ghost, #writing h2, #writing .sub, #wposts > .post, #skills h2, #sk > .glass, .contact";
   const revealer = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add("in");
@@ -925,7 +928,7 @@ if (motion()) {
     el.style.setProperty("--rd", (sib.indexOf(el) * 0.12).toFixed(2) + "s");
     revealer.observe(el);
   });
-  hooks.push(() => $$("#sk > .glass").forEach(el => { el.setAttribute("data-r", ""); el.classList.add("in"); }));
+  hooks.push(() => $$("#sk > .glass, #wposts > .post").forEach(el => { el.setAttribute("data-r", ""); el.classList.add("in"); }));
   document.addEventListener("focusin", e => {
     const r = e.target.closest && e.target.closest("[data-r]");
     if (r) r.classList.add("in");
@@ -1213,8 +1216,8 @@ const tout = $("#term-out");
 const tin = $("#term-cmd");
 const topen = $("#term-open");
 const TT = {
-  tr: { hi: "Merhaba! Komutları görmek için yardım yaz.", help: "Komutlar: hakkımda · projeler · yazılar · iletişim · kartvizit · güvenlik · ctf · 2914 · temizle · çık", about: "Ben Ayberk, junior pentest uzmanıyım. Web uygulamalarına saldırgan gözüyle bakıyor, bug bounty yapıyor ve yapay zekâ projeleri geliştiriyorum.", proj: "Atöyle 2914: Münih'teki bir bisiklet atölyesinin sitesi.", next: "Sıradaki proje yolda.", writing: "İlk yazılar hazırlanıyor. Bölüme buradan bakabilirsin:", wlink: "Yazılar", mail: "E-posta:", sec: "Bu sitede çerez ve izleyici yok. Sıkı bir içerik güvenlik politikası (CSP) yalnızca sitenin kendi betiklerinin çalışmasına izin veriyor. Bir açık bulursan:", card: "Kartvizit açılıyor.", fw: "Havai fişekler geliyor!", unk: "Bunu bilmiyorum. yardım yazmayı dene.", ph: "bir komut yaz", ctf: "Bu sitede 4 bayrak saklı. Biçim: QSGAI{...}. Bulduğun bayrağı \"bayrak QSGAI{...}\" diye yaz. Takılırsan: ipucu", score: "Bulunan bayraklar:", hints: ["Sayfanın kaynak koduna hiç baktın mı?", "Tarayıcının geliştirici araçlarında biri seninle konuşuyor.", "Arama motorlarına \"buraya bakma\" denen yerler de vardır.", "Bu terminalde de gizli dosyalar olabilir."], usage: "Kullanım: bayrak QSGAI{...}", ok: "Doğru bayrak!", dup: "Bunu zaten bulmuştun.", bad: "Bu bir bayrak değil. Tekrar dene.", all: "Tebrikler, dört bayrağın hepsini buldun! Hangi sırayla bulduğunu merak ediyorum, bana yaz:", allToast: "Tüm bayrakları buldun!", nocrypto: "Bu tarayıcı bayrakları doğrulayamıyor.", nofile: "böyle bir dosya yok" },
-  en: { hi: "Hi! Type help to see the commands.", help: "Commands: about · projects · writing · contact · card · security · ctf · 2914 · clear · exit", about: "I'm Ayberk, a junior penetration tester. I look at web apps through an attacker's eyes, hunt bugs and build AI projects.", proj: "Atöyle 2914: the website of a bike workshop in Munich.", next: "The next project is on its way.", writing: "The first posts are being written. Have a look at the section:", wlink: "Writing", mail: "Email:", sec: "No cookies or trackers here. A strict Content Security Policy only lets the site's own scripts run. Found a vulnerability?", card: "Opening the contact card.", fw: "Fireworks incoming!", unk: "I don't know that one. Try help.", ph: "type a command", ctf: "There are 4 flags hidden on this site. Format: QSGAI{...}. Submit one with \"flag QSGAI{...}\". Stuck? Type hint", score: "Flags found:", hints: ["Have you looked at the page source?", "Someone is talking to you in the browser's developer tools.", "Some places are off-limits for search engines.", "This terminal may have hidden files too."], usage: "Usage: flag QSGAI{...}", ok: "Correct flag!", dup: "You already found that one.", bad: "That's not a flag. Try again.", all: "Congratulations, you found all four flags! I'd love to hear in which order, write to me:", allToast: "You found every flag!", nocrypto: "This browser can't check flags.", nofile: "no such file" }
+  tr: { hi: "Merhaba! Komutları görmek için yardım yaz.", help: "Komutlar: hakkımda · projeler · yazılar · iletişim · kartvizit · güvenlik · ctf · 2914 · temizle · çık", about: "Ben Ayberk, junior pentest uzmanıyım. Web uygulamalarına saldırgan gözüyle bakıyor, bug bounty yapıyor ve yapay zekâ projeleri geliştiriyorum.", proj: "Atöyle 2914: Münih'teki bir bisiklet atölyesinin sitesi.", next: "Sıradaki proje yolda.", writing: "İlk yazılar hazırlanıyor. Bölüme buradan bakabilirsin:", wlink: "Yazılar", posts: "Yazılarım:", mail: "E-posta:", sec: "Bu sitede çerez ve izleyici yok. Sıkı bir içerik güvenlik politikası (CSP) yalnızca sitenin kendi betiklerinin çalışmasına izin veriyor. Bir açık bulursan:", card: "Kartvizit açılıyor.", fw: "Havai fişekler geliyor!", unk: "Bunu bilmiyorum. yardım yazmayı dene.", ph: "bir komut yaz", ctf: "Bu sitede 4 bayrak saklı. Biçim: QSGAI{...}. Bulduğun bayrağı \"bayrak QSGAI{...}\" diye yaz. Takılırsan: ipucu", score: "Bulunan bayraklar:", hints: ["Sayfanın kaynak koduna hiç baktın mı?", "Tarayıcının geliştirici araçlarında biri seninle konuşuyor.", "Arama motorlarına \"buraya bakma\" denen yerler de vardır.", "Bu terminalde de gizli dosyalar olabilir."], usage: "Kullanım: bayrak QSGAI{...}", ok: "Doğru bayrak!", dup: "Bunu zaten bulmuştun.", bad: "Bu bir bayrak değil. Tekrar dene.", all: "Tebrikler, dört bayrağın hepsini buldun! Hangi sırayla bulduğunu merak ediyorum, bana yaz:", allToast: "Tüm bayrakları buldun!", nocrypto: "Bu tarayıcı bayrakları doğrulayamıyor.", nofile: "böyle bir dosya yok" },
+  en: { hi: "Hi! Type help to see the commands.", help: "Commands: about · projects · writing · contact · card · security · ctf · 2914 · clear · exit", about: "I'm Ayberk, a junior penetration tester. I look at web apps through an attacker's eyes, hunt bugs and build AI projects.", proj: "Atöyle 2914: the website of a bike workshop in Munich.", next: "The next project is on its way.", writing: "The first posts are being written. Have a look at the section:", wlink: "Writing", posts: "My posts:", mail: "Email:", sec: "No cookies or trackers here. A strict Content Security Policy only lets the site's own scripts run. Found a vulnerability?", card: "Opening the contact card.", fw: "Fireworks incoming!", unk: "I don't know that one. Try help.", ph: "type a command", ctf: "There are 4 flags hidden on this site. Format: QSGAI{...}. Submit one with \"flag QSGAI{...}\". Stuck? Type hint", score: "Flags found:", hints: ["Have you looked at the page source?", "Someone is talking to you in the browser's developer tools.", "Some places are off-limits for search engines.", "This terminal may have hidden files too."], usage: "Usage: flag QSGAI{...}", ok: "Correct flag!", dup: "You already found that one.", bad: "That's not a flag. Try again.", all: "Congratulations, you found all four flags! I'd love to hear in which order, write to me:", allToast: "You found every flag!", nocrypto: "This browser can't check flags.", nofile: "no such file" }
 };
 const CMDS = { help: ["yardim", "help", "?"], about: ["hakkimda", "about", "whoami"], proj: ["projeler", "projects"], writing: ["yazilar", "writing", "blog"], contact: ["iletisim", "contact"], card: ["kartvizit", "card", "vcard"], sec: ["guvenlik", "security"], ctf: ["ctf"], hint: ["ipucu", "hint"], fw: ["2914"], clear: ["temizle", "clear", "cls"], exit: ["cik", "exit", "kapat", "close"], ls: ["ls", "dir"], lsa: ["ls -a", "ls -la", "ls -al", "dir /a"] };
 const FILES = "hakkimda.txt  iletisim.txt  projeler/  yazilar/";
@@ -1296,7 +1299,10 @@ const exec = raw => {
   if (id === "help") out("", m.help);
   else if (id === "about") out("", m.about);
   else if (id === "proj") { out("", m.proj, " ", anchor("https://ayberkilbas00.github.io/atoyle-2914/", "ayberkilbas00.github.io/atoyle-2914")); out("", m.next); }
-  else if (id === "writing") out("", m.writing, " ", anchor("#writing", m.wlink));
+  else if (id === "writing") {
+    if (!POSTS.length) out("", m.writing, " ", anchor("#writing", m.wlink));
+    else { out("", m.posts); POSTS.forEach(p => out("", anchor(p.u, L(p.t, lang)), " · " + L(p.d, lang) + inTr(p))); }
+  }
   else if (id === "contact") contactLines();
   else if (id === "card") { out("", m.card); openKart(); }
   else if (id === "sec") out("", m.sec, " ", anchor(".well-known/security.txt", "security.txt"));

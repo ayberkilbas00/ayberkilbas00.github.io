@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bu site nasıl korunuyor? · Ayberk İlbaş</title>
+<meta name="description" content="CSP, security.txt ve GitHub Pages'in sınırları: Ayberk İlbaş'ın kendi sitesine uyguladığı güvenlik ayarları.">
+<meta name="theme-color" content="#08061a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bu site nasıl korunuyor?">
+<meta property="og:description" content="CSP, security.txt ve GitHub Pages'in sınırları: kendi siteme uyguladığım güvenlik ayarları.">
+<meta property="og:url" content="https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/">
+<meta property="og:image" content="https://ayberkilbas00.github.io/og-kart.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#08061a;--ink:#f4f1ff;--soft:#d7d0f1;--mute:#a59dc9;--rose:#ff4f78;--rose2:#ff8fab;--vio:#9b7bff;--vio2:#c3b3ff;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.26);--disp:"Sora","Inter",system-ui,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;font:400 18px/1.75 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--soft);background:radial-gradient(60% 420px at 18% 0,rgba(255,79,120,.2),transparent 70%),radial-gradient(55% 380px at 85% 0,rgba(91,157,255,.16),transparent 70%),radial-gradient(80% 520px at 50% 0,rgba(155,123,255,.22),transparent 75%) no-repeat,var(--bg)}
+a{color:var(--rose2);text-underline-offset:3px}
+a:hover{color:#ffc2d1}
+a:focus-visible{outline:2px solid var(--vio2);outline-offset:3px;border-radius:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1080px,100%);margin:0 auto;padding:14px max(5vw,16px)}
+.brand,.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:600 17px/1 var(--disp)}
+.brand svg{width:26px;height:30px}
+.back{padding:0 18px;border:1px solid var(--line2);border-radius:999px;font:600 15px/1 "Inter",sans-serif}
+.back:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+article{width:min(740px,100%);margin:0 auto;padding:clamp(36px,7vw,72px) max(5vw,16px) 40px}
+.meta{margin:0;color:var(--mute);font-size:15px}
+h1{margin:14px 0 0;font:600 clamp(36px,6.4vw,54px)/1.08 var(--disp);letter-spacing:-.01em;color:var(--ink)}
+.lead{margin:22px 0 0;font-size:21px;line-height:1.6;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.tags li{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:14px;line-height:1.4}
+h2{margin:2.2em 0 .6em;font:600 clamp(24px,3.6vw,28px)/1.25 var(--disp);color:var(--ink)}
+p{margin:0 0 1.1em}
+ul.list{margin:0 0 1.2em;padding-left:1.2em}
+ul.list li{margin:.45em 0}
+ul.list li::marker{color:var(--rose2)}
+b{color:var(--ink);font-weight:600}
+code{padding:.12em .42em;border-radius:7px;background:rgba(255,255,255,.08);font:.86em/1.5 var(--mono);color:#ffd0db;overflow-wrap:anywhere}
+pre{margin:0 0 1.4em;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(13,10,36,.88);white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{padding:0;background:none;font-size:14.5px;line-height:1.7;color:#e7e0ff}
+pre .k{color:var(--rose2)}
+.note{margin:1.6em 0;padding:18px 20px;border:1px solid rgba(195,179,255,.35);border-radius:16px;background:rgba(155,123,255,.1)}
+.note p:last-child{margin:0}
+footer{width:min(740px,100%);margin:0 auto;padding:28px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../../"><svg viewBox="0 0 100 115.47" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b3ff"/><stop offset=".55" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff4f78"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="5" d="M50 3.7 96.8 30.7 96.8 84.7 50 111.7 3.2 84.7 3.2 30.7Z"/><path stroke-width="10" d="M50 33.7 70.8 45.7 70.8 69.7 50 81.7 29.2 69.7 29.2 45.7Z"/><path stroke-width="10" d="M60 72 77 89"/></g></svg>Ayberk İlbaş</a>
+<a class="back" href="../../#writing">Tüm yazılar</a>
+</header>
+<main>
+<article>
+<p class="meta"><time datetime="2026-12-18">18 Aralık 2026</time> · 3 dakikalık okuma</p>
+<h1>Bu site nasıl korunuyor?</h1>
+<p class="lead">Bir pentest uzmanının sitesi, başkalarına önerdiği temel güvenlik ayarlarını önce kendisi uygulamalı. Bu yazıda bu sitede neleri açtığımı, neden öyle yaptığımı ve GitHub Pages'in nerede sınır koyduğunu anlatıyorum.</p>
+<ul class="tags"><li>CSP</li><li>security.txt</li><li>GitHub Pages</li></ul>
+
+<h2>Sıkı bir içerik güvenlik politikası</h2>
+<p>İçerik güvenlik politikası (CSP), tarayıcıya sayfada hangi kaynakların yüklenip çalışabileceğini söyleyen bir kural listesi. Sayfada XSS gibi bir açık olsa bile saldırganın eklediği betiğin çalışmasını engelleyebiliyor.</p>
+<p>GitHub Pages HTTP başlıklarını değiştirmeye izin vermiyor. Bu yüzden politikayı sayfanın içine bir <code>meta</code> etiketiyle koydum:</p>
+<pre><code><span class="k">default-src</span> 'none';
+<span class="k">script-src</span> 'sha256-…' 'sha256-…';
+<span class="k">style-src</span> 'self' 'unsafe-inline' https://fonts.googleapis.com;
+<span class="k">font-src</span> https://fonts.gstatic.com;
+<span class="k">img-src</span> 'self' data:;
+<span class="k">base-uri</span> 'none'; <span class="k">form-action</span> 'none'; <span class="k">object-src</span> 'none'</code></pre>
+<ul class="list">
+<li><b>Her şey önce yasak.</b> <code>default-src 'none'</code> ile hiçbir kaynağa varsayılan izin yok; yalnızca gerekenleri tek tek açtım.</li>
+<li><b>Betiklere özetle izin.</b> <code>'unsafe-inline'</code> yerine SHA-256 özetleri kullandım. Sayfadaki her satır içi betiğin özeti politikada yazılı. Betikte tek bir karakter değişirse tarayıcı onu çalıştırmıyor. Özetleri her değişiklikten sonra küçük bir Python betiği yeniden hesaplıyor.</li>
+<li><b>Bilerek verdiğim bir ödün.</b> Stillerde <code>'unsafe-inline'</code> duruyor, çünkü sayfanın stilleri ve bazı bölümlerin ışık ayarları satır içinde yazılı. Stil enjeksiyonu, betik çalıştırmaya göre çok daha sınırlı bir risk.</li>
+</ul>
+
+<h2>security.txt</h2>
+<p>RFC 9116, bir sitede açık bulan birinin kime yazacağını bilmesi için standart bir dosya tanımlıyor: <a href="../../.well-known/security.txt">/.well-known/security.txt</a>. Benimkinde iletişim adresi, tercih ettiğim diller ve dosyanın geçerlilik tarihi var. Bug bounty yapan biri olarak, açık bildirmek isteyen birinin muhatap aramakla uğraşmaması gerektiğini düşünüyorum.</p>
+
+<h2>Çerez yok, izleyici yok</h2>
+<p>Sitede çerez ya da analiz betiği yok. Tarayıcında yalnızca üç küçük bilgi tutuluyor: seçtiğin dil, gizli CTF'te bulduğun bayraklar ve açılış animasyonunu bu oturumda görüp görmediğin. Üçü de tarayıcının kendi deposunda (<code>localStorage</code> ve <code>sessionStorage</code>) kalıyor, hiçbir sunucuya gönderilmiyor. Tek dış istek, yazı tipleri için Google Fonts'a gidiyor.</p>
+
+<h2>GitHub Pages'in sınırları</h2>
+<p>Her şeyi çözemedim ve bunu açıkça yazmak istiyorum:</p>
+<ul class="list">
+<li><b>Başlık ekleyemiyorum.</b> Sayfanın başka sitelere gömülmesini engelleyen <code>frame-ancestors</code> kuralı meta etiketiyle çalışmıyor. Bu yüzden tıklama korsanlığına (clickjacking) karşı tam bir koruma yok. Sitede giriş ya da form olmadığı için bu riski kabul edilebilir buluyorum.</li>
+<li><b>HTTPS GitHub'dan geliyor.</b> github.io adresleri yalnızca HTTPS üzerinden açılıyor; sertifikayı da GitHub yönetiyor.</li>
+</ul>
+
+<div class="note">
+<p>Bu ayarların hiçbiri sitenin açıksız olduğunu garanti etmiyor, yalnızca saldırganın işini zorlaştırıyor. Bir açık bulursan security.txt'deki adresten bana yazarsan çok sevinirim. Bu arada sitede birkaç bayrak da sakladım: ana sayfada terminali açıp <code>ctf</code> yazmak iyi bir başlangıç.</p>
+</div>
+</article>
+</main>
+<footer><p>© 2026 Ayberk İlbaş · QSGAI · <a href="../../">Ana sayfa</a></p></footer>
+</body>
+</html>
