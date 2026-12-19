@@ -2,13 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GsULCqtEx6RlINJYQtAZVT9TA3//NSjFfS+4iTJ0i8=' 'sha256-+PifgLOX0Aaic2/OqIlxKXFqLnJfOx46KM0411JrZB8=' 'sha256-dw1Hc9FY+Yj+qlrhfrGGp9bOUKWTFLSVSKPoE9fHGyI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T2Pq69oIKtHsCZ2AJpDIxM3FlcDh5EYT/T4XwXjKdrM=' 'sha256-+PifgLOX0Aaic2/OqIlxKXFqLnJfOx46KM0411JrZB8=' 'sha256-9mubah6ifNLYWjryA/zpDikwqIEJK1gK+DFMI2cudxc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types sw">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Gizli oda · Ayberk İlbaş</title>
 <meta name="theme-color" content="#08061a">
-<script>try{if(localStorage.getItem("ai-theme")==="dawn")document.documentElement.setAttribute("data-sky","dawn")}catch(e){}</script>
+<script>try{(function(){var t=localStorage.getItem("ai-theme"),n=new Date,c=Math.cos((n-new Date(n.getFullYear(),0,0)+864e6)/864e5*2*Math.PI/365.25);if(t==="dawn"||(t!=="night"&&Math.abs(n.getHours()+n.getMinutes()/60-13)<6-1.25*c))document.documentElement.setAttribute("data-sky","dawn")})()}catch(e){}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -62,6 +62,6 @@ html[lang=tr] a[data-l=tr],html[lang=en] a[data-l=en]{display:inline-flex}
 <a href="../" data-l="en">Back to the home page</a>
 </main>
 <script>try{var l=localStorage.getItem("ai-site-lang");if(l==="en"||(!l&&!(navigator.language||"").toLowerCase().startsWith("tr")))document.documentElement.lang="en"}catch(e){}</script>
-<script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(function(){})</script>
+<script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))(function(){try{var p=window.trustedTypes&&trustedTypes.createPolicy("sw",{createScriptURL:function(u){if(u==="/sw.js")return u;throw new TypeError(u)}});navigator.serviceWorker.register(p?p.createScriptURL("/sw.js"):"/sw.js").catch(function(){})}catch(e){}})()</script>
 </body>
 </html>

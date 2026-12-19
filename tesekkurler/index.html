@@ -2,13 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GsULCqtEx6RlINJYQtAZVT9TA3//NSjFfS+4iTJ0i8=' 'sha256-rzBOfECUUPUaFbJfEVyQapXMr0PPziLtzattZ0shd9k=' 'sha256-dw1Hc9FY+Yj+qlrhfrGGp9bOUKWTFLSVSKPoE9fHGyI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T2Pq69oIKtHsCZ2AJpDIxM3FlcDh5EYT/T4XwXjKdrM=' 'sha256-rzBOfECUUPUaFbJfEVyQapXMr0PPziLtzattZ0shd9k=' 'sha256-9mubah6ifNLYWjryA/zpDikwqIEJK1gK+DFMI2cudxc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types sw">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Şeref listesi · Ayberk İlbaş</title>
 <meta name="description" content="Ayberk İlbaş'ın sitesine güvenlik açığı bildirenler ve gizli CTF'i bitirenler. People who reported a vulnerability on this site or finished its hidden CTF.">
 <meta name="theme-color" content="#08061a">
-<script>try{if(localStorage.getItem("ai-theme")==="dawn")document.documentElement.setAttribute("data-sky","dawn")}catch(e){}</script>
+<script>try{(function(){var t=localStorage.getItem("ai-theme"),n=new Date,c=Math.cos((n-new Date(n.getFullYear(),0,0)+864e6)/864e5*2*Math.PI/365.25);if(t==="dawn"||(t!=="night"&&Math.abs(n.getHours()+n.getMinutes()/60-13)<6-1.25*c))document.documentElement.setAttribute("data-sky","dawn")})()}catch(e){}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Şeref listesi · Hall of fame">
@@ -143,6 +143,6 @@ h1,.lead{animation:pin .9s cubic-bezier(.2,.8,.2,1) .15s both}
 </main>
 <footer><p>© 2026 Ayberk İlbaş · QSGAI · <a href="../"><span data-l="tr">Ana sayfa</span><span data-l="en">Home</span></a></p></footer>
 <script>try{var l=localStorage.getItem("ai-site-lang");if(l==="en"||(!l&&!(navigator.language||"").toLowerCase().startsWith("tr"))){document.documentElement.lang="en";document.title="Hall of fame · Ayberk İlbaş"}}catch(e){}</script>
-<script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(function(){})</script>
+<script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))(function(){try{var p=window.trustedTypes&&trustedTypes.createPolicy("sw",{createScriptURL:function(u){if(u==="/sw.js")return u;throw new TypeError(u)}});navigator.serviceWorker.register(p?p.createScriptURL("/sw.js"):"/sw.js").catch(function(){})}catch(e){}})()</script>
 </body>
 </html>

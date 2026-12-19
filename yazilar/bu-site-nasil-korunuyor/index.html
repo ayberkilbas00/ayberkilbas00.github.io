@@ -2,13 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GsULCqtEx6RlINJYQtAZVT9TA3//NSjFfS+4iTJ0i8=' 'sha256-83WLx1geMDgOOPN37WNIyVUbg9rqUS57XYyT2DcuMHk=' 'sha256-dw1Hc9FY+Yj+qlrhfrGGp9bOUKWTFLSVSKPoE9fHGyI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T2Pq69oIKtHsCZ2AJpDIxM3FlcDh5EYT/T4XwXjKdrM=' 'sha256-83WLx1geMDgOOPN37WNIyVUbg9rqUS57XYyT2DcuMHk=' 'sha256-9mubah6ifNLYWjryA/zpDikwqIEJK1gK+DFMI2cudxc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types sw">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bu site nasıl korunuyor? · Ayberk İlbaş</title>
 <meta name="description" content="CSP, security.txt ve GitHub Pages'in sınırları: Ayberk İlbaş'ın kendi sitesine uyguladığı güvenlik ayarları.">
 <meta name="theme-color" content="#08061a">
-<script>try{if(localStorage.getItem("ai-theme")==="dawn")document.documentElement.setAttribute("data-sky","dawn")}catch(e){}</script>
+<script>try{(function(){var t=localStorage.getItem("ai-theme"),n=new Date,c=Math.cos((n-new Date(n.getFullYear(),0,0)+864e6)/864e5*2*Math.PI/365.25);if(t==="dawn"||(t!=="night"&&Math.abs(n.getHours()+n.getMinutes()/60-13)<6-1.25*c))document.documentElement.setAttribute("data-sky","dawn")})()}catch(e){}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Bu site nasıl korunuyor?">
@@ -115,7 +115,7 @@ footer p{margin:0}
 </header>
 <main>
 <article>
-<p class="meta"><time datetime="2026-12-18"><span data-l="tr">18 Aralık 2026</span><span data-l="en">18 December 2026</span></time> · <span data-l="tr">3 dakikalık okuma</span><span data-l="en">3 min read</span></p>
+<p class="meta"><time datetime="2026-12-18"><span data-l="tr">18 Aralık 2026</span><span data-l="en">18 December 2026</span></time> · <span data-l="tr">4 dakikalık okuma</span><span data-l="en">4 min read</span></p>
 <h1><span data-l="tr">Bu site nasıl korunuyor?</span><span data-l="en">How is this site protected?</span></h1>
 <p class="lead" data-l="tr">Bir pentest uzmanının sitesi, başkalarına önerdiği temel güvenlik ayarlarını önce kendisi uygulamalı. Bu yazıda bu sitede neleri açtığımı, neden öyle yaptığımı ve GitHub Pages'in nerede sınır koyduğunu anlatıyorum.</p>
 <p class="lead" data-l="en">A pentester's website should be the first to apply the basic security settings they recommend to others. In this post I explain what I turned on for this site, why I did it that way, and where GitHub Pages draws the line.</p>
@@ -123,8 +123,8 @@ footer p{margin:0}
 
 <nav class="toc" aria-labelledby="toc-h">
 <p id="toc-h"><span data-l="tr">Bu yazıda</span><span data-l="en">In this post</span></p>
-<ol data-l="tr"><li><a href="#csp">Sıkı bir içerik güvenlik politikası</a></li><li><a href="#security-txt">security.txt</a></li><li><a href="#cerez-yok">Çerez yok, izleyici yok</a></li><li><a href="#sinirlar">GitHub Pages'in sınırları</a></li></ol>
-<ol data-l="en"><li><a href="#en-csp">A strict Content Security Policy</a></li><li><a href="#en-security-txt">security.txt</a></li><li><a href="#en-cookies">No cookies, no trackers</a></li><li><a href="#en-limits">The limits of GitHub Pages</a></li></ol>
+<ol data-l="tr"><li><a href="#csp">Sıkı bir içerik güvenlik politikası</a></li><li><a href="#trusted-types">Trusted Types</a></li><li><a href="#security-txt">security.txt</a></li><li><a href="#cerez-yok">Çerez yok, izleyici yok</a></li><li><a href="#sinirlar">GitHub Pages'in sınırları</a></li></ol>
+<ol data-l="en"><li><a href="#en-csp">A strict Content Security Policy</a></li><li><a href="#en-trusted-types">Trusted Types</a></li><li><a href="#en-security-txt">security.txt</a></li><li><a href="#en-cookies">No cookies, no trackers</a></li><li><a href="#en-limits">The limits of GitHub Pages</a></li></ol>
 </nav>
 
 <div data-l="tr">
@@ -137,12 +137,22 @@ footer p{margin:0}
 <span class="k">font-src</span> 'self';
 <span class="k">img-src</span> 'self' data:;
 <span class="k">worker-src</span> 'self'; <span class="k">manifest-src</span> 'self';
-<span class="k">base-uri</span> 'none'; <span class="k">form-action</span> 'none'; <span class="k">object-src</span> 'none'</code></pre>
+<span class="k">base-uri</span> 'none'; <span class="k">form-action</span> 'none'; <span class="k">object-src</span> 'none';
+<span class="k">require-trusted-types-for</span> 'script'; <span class="k">trusted-types</span> site</code></pre>
 <ul class="list">
 <li><b>Her şey önce yasak.</b> <code>default-src 'none'</code> ile hiçbir kaynağa varsayılan izin yok; yalnızca gerekenleri tek tek açtım.</li>
 <li><b>Betiklere özetle izin.</b> <code>'unsafe-inline'</code> yerine SHA-256 özetleri kullandım. Sayfadaki her satır içi betiğin özeti politikada yazılı. Betikte tek bir karakter değişirse tarayıcı onu çalıştırmıyor. Özetleri her değişiklikten sonra küçük bir Python betiği yeniden hesaplıyor.</li>
 <li><b>Bilerek verdiğim bir ödün.</b> Stillerde <code>'unsafe-inline'</code> duruyor, çünkü sayfanın stilleri ve bazı bölümlerin ışık ayarları satır içinde yazılı. Stil enjeksiyonu, betik çalıştırmaya göre çok daha sınırlı bir risk.</li>
 </ul>
+
+<h2 id="trusted-types">Trusted Types: HTML yazmanın tek kapısı</h2>
+<p>CSP, saldırganın sayfaya eklediği bir betiğin çalışmasını engelliyor. Ama sayfanın kendi kodu bir metni yanlışlıkla HTML olarak yazarsa (DOM tabanlı XSS) bu tek başına yetmeyebiliyor. Trusted Types bu kapıyı kapatıyor: politikadaki <code>require-trusted-types-for 'script'</code> kuralı yüzünden tarayıcı, <code>innerHTML</code> gibi tehlikeli bir yere düz metin yazılmasına izin vermiyor.</p>
+<ul class="list">
+<li><b>Tek bir kapı.</b> Ana sayfada HTML yazan her satır <code>site</code> adlı tek bir politikadan geçiyor. Bu politika betik, olay özniteliği (<code>onclick</code> gibi) ya da <code>javascript:</code> bağlantısı içeren HTML'i reddediyor.</li>
+<li><b>İkinci bir kapı açılamıyor.</b> <code>trusted-types site</code> kuralı, sayfada başka bir adla politika oluşturulmasını engelliyor. Diğer sayfalar HTML yazmadığı için onlarda yalnızca çevrimdışı mod betiğini kaydeden küçük bir politika var; 404 sayfasında hiç yok.</li>
+<li><b>Desteklemeyen tarayıcılar.</b> Kuralı tanımayan tarayıcılar onu görmezden geliyor. Site yine çalışıyor, yalnızca bu ek katman devrede olmuyor.</li>
+</ul>
+<p>Ana sayfanın en altındaki <b>Röntgen</b> bağlantısıyla bu kuralların senin tarayıcında gerçekten açık olup olmadığını görebilirsin.</p>
 
 <h2 id="security-txt">security.txt</h2>
 <p>RFC 9116, bir sitede açık bulan birinin kime yazacağını bilmesi için standart bir dosya tanımlıyor: <a href="../../.well-known/security.txt">/.well-known/security.txt</a>. Benimkinde iletişim adresi, tercih ettiğim diller ve dosyanın geçerlilik tarihi var. Bug bounty yapan biri olarak, açık bildirmek isteyen birinin muhatap aramakla uğraşmaması gerektiğini düşünüyorum.</p>
@@ -172,12 +182,22 @@ footer p{margin:0}
 <span class="k">font-src</span> 'self';
 <span class="k">img-src</span> 'self' data:;
 <span class="k">worker-src</span> 'self'; <span class="k">manifest-src</span> 'self';
-<span class="k">base-uri</span> 'none'; <span class="k">form-action</span> 'none'; <span class="k">object-src</span> 'none'</code></pre>
+<span class="k">base-uri</span> 'none'; <span class="k">form-action</span> 'none'; <span class="k">object-src</span> 'none';
+<span class="k">require-trusted-types-for</span> 'script'; <span class="k">trusted-types</span> site</code></pre>
 <ul class="list">
 <li><b>Everything is forbidden first.</b> With <code>default-src 'none'</code> nothing is allowed by default; I opened only what's needed, one by one.</li>
 <li><b>Scripts are allowed by hash.</b> Instead of <code>'unsafe-inline'</code> I used SHA-256 hashes. The hash of every inline script on the page is written in the policy. If a single character of a script changes, the browser won't run it. A small Python script recalculates the hashes after every change.</li>
 <li><b>A compromise I made on purpose.</b> <code>'unsafe-inline'</code> stays for styles, because the page's styles and the lighting settings of some sections are written inline. Style injection is a far more limited risk than running scripts.</li>
 </ul>
+
+<h2 id="en-trusted-types">Trusted Types: one door for writing HTML</h2>
+<p>CSP stops a script injected by an attacker from running. But if the page's own code accidentally writes a piece of text as HTML (DOM-based XSS), that alone may not be enough. Trusted Types closes that door: because of the <code>require-trusted-types-for 'script'</code> rule in the policy, the browser refuses to write a plain string into a dangerous place such as <code>innerHTML</code>.</p>
+<ul class="list">
+<li><b>One door.</b> Every line that writes HTML on the home page goes through a single policy called <code>site</code>. It rejects any HTML that contains a script, an event handler attribute (like <code>onclick</code>) or a <code>javascript:</code> link.</li>
+<li><b>No second door.</b> The <code>trusted-types site</code> rule stops the page from creating a policy under any other name. The other pages don't write HTML, so they only have a tiny policy that registers the offline-mode script; the 404 page has none at all.</li>
+<li><b>Browsers without support.</b> Browsers that don't know the rule simply ignore it. The site still works; only this extra layer is missing.</li>
+</ul>
+<p>With the <b>X-ray</b> link at the very bottom of the home page you can check whether these rules are really on in your browser.</p>
 
 <h2 id="en-security-txt">security.txt</h2>
 <p>RFC 9116 defines a standard file so that someone who finds a hole on a site knows whom to write to: <a href="../../.well-known/security.txt">/.well-known/security.txt</a>. Mine lists a contact address, the languages I prefer and the date the file expires. As someone who does bug bounty, I think a person who wants to report a vulnerability shouldn't have to go looking for a contact.</p>
@@ -274,6 +294,6 @@ addEventListener("resize", progress);
 progress();
 }
 </script>
-<script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(function(){})</script>
+<script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))(function(){try{var p=window.trustedTypes&&trustedTypes.createPolicy("sw",{createScriptURL:function(u){if(u==="/sw.js")return u;throw new TypeError(u)}});navigator.serviceWorker.register(p?p.createScriptURL("/sw.js"):"/sw.js").catch(function(){})}catch(e){}})()</script>
 </body>
 </html>

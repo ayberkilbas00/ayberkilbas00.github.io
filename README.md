@@ -4,7 +4,7 @@ Kişisel tanıtım sitem · My personal site: https://ayberkilbas00.github.io/
 
 Statik bir site (HTML, CSS, JavaScript), Türkçe ve İngilizce. Derleme adımı yok.
 
-- `index.html`: sayfanın tamamı (15 Aralık–6 Ocak arasında yılbaşı modu kendiliğinden açılır)
+- `index.html`: sayfanın tamamı (15 Aralık–6 Ocak arasında yılbaşı modu kendiliğinden açılır). Ctrl + K komut paletini açar; sayfanın altındaki "Röntgen" bağlantısı sayfanın ölçümlerini gösterir. Tema, ziyaretçi seçmediyse saatine göre değişir (gündüz Şafak, akşam ve gece Gece).
 - `yazilar/`: yazılar (Türkçe ve İngilizce, her yazının kendi `og.jpg` paylaşım kartı var); `feed.xml`: RSS beslemesi
 - `simdi/`: Şimdi sayfası, şu sıralar neyle uğraştığım
 - `404.html`: bulunamayan sayfalar için özel sayfa
@@ -16,11 +16,16 @@ Statik bir site (HTML, CSS, JavaScript), Türkçe ve İngilizce. Derleme adımı
 - `og-kart.jpg`: paylaşım kartı görseli; `img/imza-amblem.png`: e-posta imzasındaki amblem
 - `tools/csp.py`: satır içi bir betik değişince CSP özetlerini günceller (`python tools/csp.py`)
 - `tools/check.py`: bağlantıları, dosyaları, site haritasını ve beslemeyi denetler (`python tools/check.py`)
-- `.github/workflows/site.yml`: her gönderimde bu denetimleri ve HTML doğrulamasını çalıştırır; `main` dalında denetim geçerse siteyi GitHub Pages'e yayınlar, geçmezse yayın durur
+- `tools/links.py`: dış bağlantıları ve canlı sitenin temel adreslerini denetler (`python tools/links.py`)
+- `tools/lh.py`: Lighthouse raporlarını özetler, önceki yayınla karşılaştırır ve `lighthouse.json` dosyasını yazar
+- `.github/workflows/site.yml`: her gönderimde bu denetimleri, HTML doğrulamasını ve Lighthouse ölçümünü çalıştırır; `main` dalında denetim geçerse siteyi GitHub Pages'e yayınlar, geçmezse yayın durur. Ölçüm sonucu `lighthouse.json` olarak siteyle birlikte yayınlanır ve röntgen modunda görünür
+- `.github/workflows/bakim.yml`: her pazartesi sabahı CSP özetlerini, `security.txt` süresini, dış bağlantıları ve canlı siteyi denetler
+- `.github/dependabot.yml`: GitHub Actions sürümlerini haftada bir denetler ve güncelleme için çekme isteği açar
+- `.github/SECURITY.md`: güvenlik açığı bildirme yolu (Türkçe ve İngilizce)
 
 Bakım:
 
-- `security.txt` içindeki `Expires` tarihini 2027-12-01'den önce yenile.
+- `security.txt` içindeki `Expires` tarihini 2027-12-01'den önce yenile (haftalık bakım 60 gün kala uyarır, 30 gün kala hata verir).
 - Yeni yazı eklerken `index.html` içindeki yazı listesini, `feed.xml` ve `sitemap.xml` dosyalarını da güncelle.
 - Bir yazı tipi ya da ikon değişirse `sw.js` içindeki `V` sürümünü artır.
 - Şimdi sayfasını güncellerken sayfadaki "Son güncelleme" tarihini de değiştir.

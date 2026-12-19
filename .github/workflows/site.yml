@@ -1,5 +1,5 @@
-# Her gönderimde siteyi denetler; main dalında denetim geçerse GitHub Pages'e yayınlar.
-# Checks the site on every push; on main it deploys to GitHub Pages only when the checks pass.
+# Her gönderimde siteyi denetler ve Lighthouse ile ölçer; main dalında denetim geçerse GitHub Pages'e yayınlar.
+# Checks and measures (Lighthouse) the site on every push; on main it deploys to GitHub Pages only when the checks pass.
 # Eylemler sürüm etiketine değil, değişmeyen commit özetine sabitlendi / actions are pinned to commit SHAs.
 name: Denetim ve yayın
 
@@ -31,6 +31,35 @@ jobs:
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/vnu.jar" https://github.com/validator/validator/releases/download/latest/vnu.jar
           find . -name '*.html' -not -path './.git/*' -not -path './tools/*' -print0 \
             | xargs -0 java -jar "$RUNNER_TEMP/vnu.jar" --errors-only --filterpattern '.*CSS: .*'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      # Dört sayfa masaüstünde, ana sayfa bir de mobilde ölçülür; sonuç röntgen modunda görünür.
+      # Four pages are measured on desktop and the home page on mobile too; X-ray mode shows the result.
+      - name: Lighthouse
+        run: |
+          python -m http.server 8080 --bind 127.0.0.1 > /dev/null 2>&1 &
+          sleep 2
+          out="$RUNNER_TEMP/lighthouse"
+          mkdir -p "$out"
+          lh() {
+            npx --yes lighthouse@13.9.1 "http://localhost:8080$2" "${@:3}" --output=json --output=html \
+              --output-path="$out/$1" --chrome-flags="--headless=new --no-sandbox" --quiet
+          }
+          lh desktop--home / --preset=desktop
+          lh desktop--simdi /simdi/ --preset=desktop
+          lh desktop--yazi /yazilar/bu-site-nasil-korunuyor/ --preset=desktop
+          lh desktop--tesekkurler /tesekkurler/ --preset=desktop
+          lh mobile--home /
+          python tools/lh.py "$out" "$out/lighthouse.json" --prev https://ayberkilbas00.github.io/lighthouse.json
+      - name: Lighthouse raporları / reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse
+          path: ${{ runner.temp }}/lighthouse
+          retention-days: 30
+          if-no-files-found: ignore
 
   deploy:
     name: Yayın / Deploy
@@ -53,6 +82,12 @@ jobs:
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Yayınlanacak dosyalar / Files to publish
         run: rsync -a --exclude .git --exclude .github --exclude tools --exclude README.md --exclude .gitattributes ./ "$RUNNER_TEMP/site/"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lighthouse
+          path: ${{ runner.temp }}/lighthouse
+      - name: Lighthouse sonucu / result
+        run: cp "$RUNNER_TEMP/lighthouse/lighthouse.json" "$RUNNER_TEMP/site/lighthouse.json"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site

@@ -1,0 +1,19 @@
+# Dependabot, iş akışlarındaki GitHub Actions sürümlerini haftada bir denetler ve güncelleme için
+# tek bir çekme isteği (pull request) açar. Denetimler geçerse birleştirmek yeterli.
+# Dependabot checks the GitHub Actions versions in the workflows once a week and opens a single pull
+# request with the updates. Merge it once the checks pass.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/Istanbul
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "Actions"

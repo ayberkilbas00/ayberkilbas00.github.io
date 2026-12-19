@@ -14,7 +14,15 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 
-root = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
+# --expiry-error-days N: security.txt N günden kısa sürede doluyorsa hata ver (haftalık bakım için)
+# --expiry-error-days N: fail when security.txt expires within N days (used by the weekly maintenance run)
+argv = sys.argv[1:]
+ERR_DAYS = 0
+if "--expiry-error-days" in argv:
+    i = argv.index("--expiry-error-days")
+    ERR_DAYS = int(argv[i + 1])
+    del argv[i:i + 2]
+root = pathlib.Path(argv[0]) if argv else pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://ayberkilbas00.github.io"
 # Aynı adres altındaki başka depoların siteleri / sites of other repositories under the same address
 PROJECTS = ("/atoyle-2914/",)
@@ -58,7 +66,7 @@ class Page(HTMLParser):
                 self.refs.append((tag, a[k], line))
         if tag == "meta":
             if (a.get("http-equiv") or "").lower() == "content-security-policy":
-                self.csp = True
+                self.csp = a.get("content") or " "
             if a.get("property") in ("og:image", "og:url") or a.get("name") == "twitter:image":
                 self.refs.append((tag, a.get("content") or "", line))
         if tag == "script" and a.get("type") == "application/ld+json":
@@ -112,6 +120,8 @@ for f, (rel, p) in pages.items():
         report(rel, "<title> yok / missing <title>")
     if not p.csp:
         report(rel, "CSP meta etiketi yok / missing CSP meta tag")
+    elif "require-trusted-types-for 'script'" not in p.csp:
+        report(rel, "CSP Trusted Types'ı zorunlu kılmıyor / CSP does not require Trusted Types")
     seen = {}
     for i, line in p.ids:
         if i in seen:
@@ -180,6 +190,8 @@ else:
     left = (datetime.date.fromisoformat(m.group(1)) - datetime.date.today()).days
     if left < 0:
         report(".well-known/security.txt", f"süresi dolmuş / expired on {m.group(1)}")
+    elif left < ERR_DAYS:
+        report(".well-known/security.txt", f"{left} gün içinde doluyor, yenile / expires in {left} days")
     elif left < 60:
         report(".well-known/security.txt", f"{left} gün içinde doluyor, yenile / expires in {left} days", level="warning")
 
