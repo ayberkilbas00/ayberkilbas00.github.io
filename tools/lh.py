@@ -52,7 +52,7 @@ if prev_url:
 
 out = {"date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
        "commit": os.environ.get("GITHUB_SHA", "")[:7], "preset": "desktop", "pages": {}, "mobile": {}}
-rows, errors = [], 0
+rows, errors, lost = [], 0, []
 
 reports = sorted(src.glob("*.report.json"))
 if not reports:
@@ -78,6 +78,16 @@ for f in reports:
             say("error", f"{preset} {path}: {c} {round(v * 100)} < {round(MIN[c] * 100)}")
         if isinstance(b, (int, float)) and b - v >= DROP[c] - 1e-9:
             say("warning", f"{preset} {path}: {c} {round(b * 100)} → {round(v * 100)}, önceki yayından düşük / lower than the previous deploy")
+    # Puan kaybettiren denetimler (performansta yalnızca 90'ın altındaki ölçütler)
+    # Audits that cost points (for performance only the metrics below 90)
+    for c in CATS:
+        for ref in cats.get(c, {}).get("auditRefs", []):
+            a = data.get("audits", {}).get(ref.get("id"), {})
+            sc = a.get("score")
+            if not ref.get("weight") or sc is None or sc >= (0.9 if c == "performance" else 1):
+                continue
+            why = " ".join(str(a.get("explanation") or a.get("displayValue") or "").split())[:160]
+            lost.append(f"{preset} `{path}` · {NAMES[c]}: {a.get('title', ref.get('id'))} ({round(sc * 100)})" + (f" — {why}" if why else ""))
 
 dst.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -96,9 +106,14 @@ table = ["| Ayar / Preset | Sayfa / Page | " + " | ".join(NAMES[c] for c in CATS
          "|---|---|" + "---|" * len(CATS)]
 table += [f"| {p} | `{path}` | " + " | ".join(cell(s.get(c), b.get(c)) for c in CATS) + " |" for p, path, s, b in rows]
 print("\n".join(table))
+if lost:
+    print("\nPuan kaybettiren denetimler / audits that cost points:\n" + "\n".join("- " + x for x in lost))
 summary = os.environ.get("GITHUB_STEP_SUMMARY")
 if summary:
     with open(summary, "a", encoding="utf-8") as fh:
         fh.write("### Lighthouse\n\nParantez içi: önceki yayına göre fark / in brackets: change since the previous deploy\n\n"
                  + "\n".join(table) + "\n")
+        if lost:
+            fh.write("\n<details><summary>Puan kaybettiren denetimler / audits that cost points</summary>\n\n"
+                     + "\n".join("- " + x for x in lost) + "\n\n</details>\n")
 sys.exit(1 if errors else 0)
