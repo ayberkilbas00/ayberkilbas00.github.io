@@ -21,8 +21,9 @@ for f in sorted(root.rglob("*.html")):
     rel = f.relative_to(root)
     if any(p.startswith(("_", ".")) for p in rel.parts) or rel.parts[0] == "tools":
         continue
-    s = f.read_text(encoding="utf-8")
-    if "\r" in s:
+    raw = f.read_bytes()
+    s = raw.decode("utf-8")
+    if b"\r" in raw:
         sys.exit(f"{rel}: CRLF satır sonu var, LF olmalı / has CRLF line endings, needs LF")
     hashes = []
     for m in SCRIPT.finditer(s):
