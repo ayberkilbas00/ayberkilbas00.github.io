@@ -2,27 +2,46 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GsULCqtEx6RlINJYQtAZVT9TA3//NSjFfS+4iTJ0i8=' 'sha256-dw1Hc9FY+Yj+qlrhfrGGp9bOUKWTFLSVSKPoE9fHGyI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bu site nasıl korunuyor? · Ayberk İlbaş</title>
 <meta name="description" content="CSP, security.txt ve GitHub Pages'in sınırları: Ayberk İlbaş'ın kendi sitesine uyguladığı güvenlik ayarları.">
 <meta name="theme-color" content="#08061a">
+<script>try{if(localStorage.getItem("ai-theme")==="dawn")document.documentElement.setAttribute("data-sky","dawn")}catch(e){}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Bu site nasıl korunuyor?">
 <meta property="og:description" content="CSP, security.txt ve GitHub Pages'in sınırları: kendi siteme uyguladığım güvenlik ayarları.">
 <meta property="og:url" content="https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/">
-<meta property="og:image" content="https://ayberkilbas00.github.io/og-kart.jpg">
+<meta property="og:image" content="https://ayberkilbas00.github.io/og-kart.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Ayberk İlbaş · Yazılar" href="/feed.xml">
+<link rel="preload" href="../../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Sora;font-style:normal;font-weight:500 700;font-display:swap;src:url(../../fonts/sora-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Sora;font-style:normal;font-weight:500 700;font-display:swap;src:url(../../fonts/sora-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:dark;--bg:#08061a;--ink:#f4f1ff;--soft:#d7d0f1;--mute:#a59dc9;--rose:#ff4f78;--rose2:#ff8fab;--vio:#9b7bff;--vio2:#c3b3ff;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.26);--disp:"Sora","Inter",system-ui,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
+:root[data-sky=dawn]{--bg:#100a22;--vio2:#f1c9ff;--rose2:#ffa3b0}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vto .45s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vti .7s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(brand),::view-transition-group(post-title){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes vto{to{opacity:0;transform:scale(.985);filter:blur(8px)}}
+@keyframes vti{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.brand{view-transition-name:brand}
+h1{view-transition-name:post-title}
 html{background:var(--bg);overflow-x:clip}
 body{margin:0;font:400 18px/1.75 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--soft);background:radial-gradient(60% 420px at 18% 0,rgba(255,79,120,.2),transparent 70%),radial-gradient(55% 380px at 85% 0,rgba(91,157,255,.16),transparent 70%),radial-gradient(80% 520px at 50% 0,rgba(155,123,255,.22),transparent 75%) no-repeat,var(--bg)}
+[data-sky=dawn] body{background:radial-gradient(60% 420px at 18% 0,rgba(255,100,110,.24),transparent 70%),radial-gradient(55% 380px at 85% 0,rgba(255,160,100,.18),transparent 70%),radial-gradient(80% 520px at 50% 0,rgba(215,123,255,.2),transparent 75%) no-repeat,var(--bg)}
 a{color:var(--rose2);text-underline-offset:3px}
 a:hover{color:#ffc2d1}
 a:focus-visible{outline:2px solid var(--vio2);outline-offset:3px;border-radius:6px}
@@ -55,7 +74,7 @@ footer p{margin:0}
 </head>
 <body>
 <header class="top">
-<a class="brand" href="../../"><svg viewBox="0 0 100 115.47" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b3ff"/><stop offset=".55" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff4f78"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="5" d="M50 3.7 96.8 30.7 96.8 84.7 50 111.7 3.2 84.7 3.2 30.7Z"/><path stroke-width="10" d="M50 33.7 70.8 45.7 70.8 69.7 50 81.7 29.2 69.7 29.2 45.7Z"/><path stroke-width="10" d="M60 72 77 89"/></g></svg>Ayberk İlbaş</a>
+<a class="brand" href="../../"><svg viewBox="0 0 100 115.47" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="86" y2="110"><stop offset="0" stop-color="#c9b8ff"/><stop offset=".5" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="5" d="M63.42 103.99 50 111.73 3.23 84.73 3.23 30.73 50 3.73 96.77 30.73 96.77 84.73 83.34 92.49"/><path stroke-width="11.5" stroke-linecap="butt" d="M54.24 82.28 50 84.73 26.62 71.23 26.62 44.23 50 30.73 73.38 44.23 73.38 71.23 69.14 73.69"/><path stroke-width="11.5" d="M56 68.13 77.5 105.37"/></g></svg>Ayberk İlbaş</a>
 <a class="back" href="../../#writing">Tüm yazılar</a>
 </header>
 <main>
@@ -70,9 +89,10 @@ footer p{margin:0}
 <p>GitHub Pages HTTP başlıklarını değiştirmeye izin vermiyor. Bu yüzden politikayı sayfanın içine bir <code>meta</code> etiketiyle koydum:</p>
 <pre><code><span class="k">default-src</span> 'none';
 <span class="k">script-src</span> 'sha256-…' 'sha256-…';
-<span class="k">style-src</span> 'self' 'unsafe-inline' https://fonts.googleapis.com;
-<span class="k">font-src</span> https://fonts.gstatic.com;
+<span class="k">style-src</span> 'self' 'unsafe-inline';
+<span class="k">font-src</span> 'self';
 <span class="k">img-src</span> 'self' data:;
+<span class="k">worker-src</span> 'self'; <span class="k">manifest-src</span> 'self';
 <span class="k">base-uri</span> 'none'; <span class="k">form-action</span> 'none'; <span class="k">object-src</span> 'none'</code></pre>
 <ul class="list">
 <li><b>Her şey önce yasak.</b> <code>default-src 'none'</code> ile hiçbir kaynağa varsayılan izin yok; yalnızca gerekenleri tek tek açtım.</li>
@@ -84,7 +104,7 @@ footer p{margin:0}
 <p>RFC 9116, bir sitede açık bulan birinin kime yazacağını bilmesi için standart bir dosya tanımlıyor: <a href="../../.well-known/security.txt">/.well-known/security.txt</a>. Benimkinde iletişim adresi, tercih ettiğim diller ve dosyanın geçerlilik tarihi var. Bug bounty yapan biri olarak, açık bildirmek isteyen birinin muhatap aramakla uğraşmaması gerektiğini düşünüyorum.</p>
 
 <h2>Çerez yok, izleyici yok</h2>
-<p>Sitede çerez ya da analiz betiği yok. Tarayıcında yalnızca üç küçük bilgi tutuluyor: seçtiğin dil, gizli CTF'te bulduğun bayraklar ve açılış animasyonunu bu oturumda görüp görmediğin. Üçü de tarayıcının kendi deposunda (<code>localStorage</code> ve <code>sessionStorage</code>) kalıyor, hiçbir sunucuya gönderilmiyor. Tek dış istek, yazı tipleri için Google Fonts'a gidiyor.</p>
+<p>Sitede çerez ya da analiz betiği yok. Tarayıcında yalnızca dört küçük bilgi tutuluyor: seçtiğin dil ve tema, gizli CTF'te bulduğun bayraklar ve açılış animasyonunu bu oturumda görüp görmediğin. Hepsi tarayıcının kendi deposunda (<code>localStorage</code> ve <code>sessionStorage</code>) kalıyor, hiçbir sunucuya gönderilmiyor. Çevrimdışı mod için sayfalar ve yazı tipleri tarayıcının önbelleğine de kaydediliyor. Yazı tiplerini de sitenin kendisinden sunduğum için sayfa başka hiçbir sunucuya istek göndermiyor.</p>
 
 <h2>GitHub Pages'in sınırları</h2>
 <p>Her şeyi çözemedim ve bunu açıkça yazmak istiyorum:</p>
@@ -99,5 +119,6 @@ footer p{margin:0}
 </article>
 </main>
 <footer><p>© 2026 Ayberk İlbaş · QSGAI · <a href="../../">Ana sayfa</a></p></footer>
+<script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(function(){})</script>
 </body>
 </html>

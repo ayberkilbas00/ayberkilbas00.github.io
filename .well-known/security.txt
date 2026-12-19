@@ -2,6 +2,7 @@
 # Bu sitede bir güvenlik açığı bulursan lütfen bana yaz. Teşekkürler!
 # If you find a vulnerability on this site, please let me know. Thank you!
 Contact: mailto:ayberk.ilbass@gmail.com
+Acknowledgments: https://ayberkilbas00.github.io/tesekkurler/
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: tr, en
 Canonical: https://ayberkilbas00.github.io/.well-known/security.txt

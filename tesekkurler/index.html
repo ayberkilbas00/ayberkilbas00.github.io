@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GsULCqtEx6RlINJYQtAZVT9TA3//NSjFfS+4iTJ0i8=' 'sha256-rzBOfECUUPUaFbJfEVyQapXMr0PPziLtzattZ0shd9k=' 'sha256-dw1Hc9FY+Yj+qlrhfrGGp9bOUKWTFLSVSKPoE9fHGyI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Şeref listesi · Ayberk İlbaş</title>
+<meta name="description" content="Ayberk İlbaş'ın sitesine güvenlik açığı bildirenler ve gizli CTF'i bitirenler. People who reported a vulnerability on this site or finished its hidden CTF.">
+<meta name="theme-color" content="#08061a">
+<script>try{if(localStorage.getItem("ai-theme")==="dawn")document.documentElement.setAttribute("data-sky","dawn")}catch(e){}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Şeref listesi · Hall of fame">
+<meta property="og:description" content="Bu siteyi daha güvenli yapanlar ve gizli CTF'i bitirenler.">
+<meta property="og:url" content="https://ayberkilbas00.github.io/tesekkurler/">
+<meta property="og:image" content="https://ayberkilbas00.github.io/og-kart.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ayberkilbas00.github.io/tesekkurler/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Ayberk İlbaş · Yazılar" href="/feed.xml">
+<link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Sora;font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/sora-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Sora;font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/sora-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:dark;--bg:#08061a;--ink:#f4f1ff;--soft:#d7d0f1;--mute:#a59dc9;--rose:#ff4f78;--rose2:#ff8fab;--vio:#9b7bff;--vio2:#c3b3ff;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.26);--disp:"Sora","Inter",system-ui,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+:root[data-sky=dawn]{--bg:#100a22;--vio2:#f1c9ff;--rose2:#ffa3b0}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vto .45s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vti .7s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(brand){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes vto{to{opacity:0;transform:scale(.985);filter:blur(8px)}}
+@keyframes vti{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.brand{view-transition-name:brand}
+html{background:var(--bg);overflow-x:clip}
+html[lang=en] [data-l=tr],html[lang=tr] [data-l=en]{display:none!important}
+body{margin:0;font:400 17px/1.7 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--soft);background:radial-gradient(60% 420px at 18% 0,rgba(255,79,120,.2),transparent 70%),radial-gradient(55% 380px at 85% 0,rgba(91,157,255,.16),transparent 70%),radial-gradient(80% 520px at 50% 0,rgba(155,123,255,.22),transparent 75%) no-repeat,var(--bg)}
+[data-sky=dawn] body{background:radial-gradient(60% 420px at 18% 0,rgba(255,100,110,.24),transparent 70%),radial-gradient(55% 380px at 85% 0,rgba(255,160,100,.18),transparent 70%),radial-gradient(80% 520px at 50% 0,rgba(215,123,255,.2),transparent 75%) no-repeat,var(--bg)}
+a{color:var(--rose2);text-underline-offset:3px}
+a:hover{color:#ffc2d1}
+a:focus-visible{outline:2px solid var(--vio2);outline-offset:3px;border-radius:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1080px,100%);margin:0 auto;padding:14px max(5vw,16px)}
+.brand,.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:600 17px/1 var(--disp)}
+.brand svg{width:26px;height:30px}
+.back{padding:0 18px;border:1px solid var(--line2);border-radius:999px;font:600 15px/1 "Inter",sans-serif}
+.back:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+main{width:min(820px,100%);margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 40px}
+.hero{text-align:center}
+.laurel{width:min(168px,44vw);height:auto;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,79,120,.35))}
+.tw path{transform-box:fill-box;transform-origin:center}
+h1{margin:8px 0 0;font:600 clamp(38px,7vw,58px)/1.06 var(--disp);letter-spacing:-.01em;color:var(--ink);background:linear-gradient(100deg,#fff 15%,var(--vio2) 55%,var(--rose2) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{max-width:34em;margin:18px auto 0;font-size:19px;line-height:1.6}
+.panel{margin-top:36px;padding:clamp(20px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03)),rgba(13,10,36,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -40px rgba(0,0,0,.9)}
+.panel+.panel{margin-top:22px}
+.ph{display:flex;align-items:center;gap:14px}
+.ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:rgba(255,79,120,.14);color:var(--rose2)}
+.panel+.panel .ico{background:rgba(155,123,255,.16);color:var(--vio2)}
+.ico svg{width:22px;height:22px}
+h2{margin:0;font:600 clamp(21px,3vw,24px)/1.25 var(--disp);color:var(--ink)}
+.hof{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none;counter-reset:h}
+.hof:empty{display:none}
+.hof li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.045);counter-increment:h}
+.hof li::before{content:counter(h,decimal-leading-zero);font:600 13px/1 var(--mono);color:var(--rose2)}
+.hof b{color:var(--ink);font-weight:600}
+.hof span{color:var(--mute);font-size:15px}
+.hof:not(:empty)+.empty{display:none}
+.empty{margin-top:22px}
+.ghost{display:grid;gap:10px;margin:0 0 20px;padding:0;list-style:none;counter-reset:g}
+.ghost li{display:flex;align-items:center;gap:14px;height:48px;padding:0 18px;border:1px dashed rgba(255,255,255,.17);border-radius:14px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.06),transparent 70%) 0 0/250% 100% no-repeat;counter-increment:g}
+.ghost li::before{content:"0" counter(g);font:600 13px/1 var(--mono);color:rgba(255,143,171,.5)}
+.ghost li::after{content:"";width:38%;height:8px;border-radius:4px;background:rgba(255,255,255,.07)}
+.ghost li:nth-child(2){opacity:.7}
+.ghost li:nth-child(2)::after{width:30%}
+.ghost li:nth-child(3){opacity:.45}
+.ghost li:nth-child(3)::after{width:22%}
+.empty p{margin:0 0 .5em}
+.empty b{display:block;margin-bottom:4px;color:var(--ink);font-weight:600;font-size:18px}
+code{padding:.12em .42em;border-radius:7px;background:rgba(255,255,255,.08);font:.86em/1.5 var(--mono);color:#ffd0db}
+kbd{padding:.05em .42em;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;font:.84em/1.4 var(--mono);color:var(--ink)}
+footer{width:min(820px,100%);margin:0 auto;padding:28px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer p{margin:0}
+@media (prefers-reduced-motion:no-preference){
+.laurel{animation:lin 1.3s cubic-bezier(.2,.8,.2,1) both}
+.tw path{animation:tw 3.6s ease-in-out infinite}
+.tw path:nth-child(2){animation-delay:1.2s}
+.tw path:nth-child(3){animation-delay:2.4s}
+h1,.lead{animation:pin .9s cubic-bezier(.2,.8,.2,1) .15s both}
+.lead{animation-delay:.25s}
+.panel{animation:pin .9s cubic-bezier(.2,.8,.2,1) .35s both}
+.panel+.panel{animation-delay:.5s}
+.ghost li{animation:sh 3.4s linear infinite}
+.ghost li:nth-child(2){animation-delay:.3s}
+.ghost li:nth-child(3){animation-delay:.6s}
+}
+@keyframes lin{from{opacity:0;transform:scale(.8) rotate(-8deg)}}
+@keyframes pin{from{opacity:0;transform:translateY(18px)}}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes sh{from{background-position:160% 0}to{background-position:-60% 0}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../"><svg viewBox="0 0 100 115.47" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="86" y2="110"><stop offset="0" stop-color="#c9b8ff"/><stop offset=".5" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="5" d="M63.42 103.99 50 111.73 3.23 84.73 3.23 30.73 50 3.73 96.77 30.73 96.77 84.73 83.34 92.49"/><path stroke-width="11.5" stroke-linecap="butt" d="M54.24 82.28 50 84.73 26.62 71.23 26.62 44.23 50 30.73 73.38 44.23 73.38 71.23 69.14 73.69"/><path stroke-width="11.5" d="M56 68.13 77.5 105.37"/></g></svg>Ayberk İlbaş</a>
+<a class="back" href="../"><span data-l="tr">Ana sayfa</span><span data-l="en">Home</span></a>
+</header>
+<main>
+<div class="hero">
+<svg class="laurel" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="12"><stop offset="0" stop-color="#ff4f78"/><stop offset=".5" stop-color="#ff8fab"/><stop offset="1" stop-color="#c9b8ff"/></linearGradient><linearGradient id="lq" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="86" y2="110"><stop offset="0" stop-color="#c9b8ff"/><stop offset=".5" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs><path d="M63.76 85.80A36 36 0 0 1 36.86 22.42M56.24 85.80A36 36 0 0 0 83.14 22.42" fill="none" stroke="url(#lg)" stroke-width="1.25" stroke-linecap="round"/><path d="M47.51 83.76C45.94 87.66 41.16 89.44 36.92 88.41C39.03 84.59 43.58 82.28 47.51 83.76ZM47.51 83.76C43.90 82.77 41.91 78.75 42.46 74.91C46.04 76.39 48.50 80.15 47.51 83.76ZM37.69 78.25C35.15 81.29 30.35 81.49 26.85 79.33C29.86 76.53 34.60 75.78 37.69 78.25ZM37.69 78.25C34.74 76.31 34.13 72.13 35.74 68.85C38.52 71.22 39.62 75.30 37.69 78.25ZM30.05 69.97C26.90 71.95 22.57 70.73 20.07 67.80C23.56 66.17 28.01 66.87 30.05 69.97ZM30.05 69.97C27.98 67.39 28.65 63.48 31.04 61.03C32.83 63.94 32.63 67.90 30.05 69.97ZM25.34 59.74C21.98 60.58 18.48 58.26 17.11 54.93C20.68 54.49 24.43 56.40 25.34 59.74ZM25.34 59.74C24.25 56.85 25.97 53.57 28.80 52.08C29.56 55.19 28.23 58.65 25.34 59.74ZM24.03 48.56C20.81 48.33 18.39 45.27 18.13 41.93C21.41 42.57 24.18 45.33 24.03 48.56ZM24.03 48.56C23.90 45.69 26.36 43.28 29.29 42.78C29.06 45.74 26.90 48.42 24.03 48.56ZM26.24 37.51C23.47 36.40 22.21 33.01 22.94 30.01C25.65 31.51 27.29 34.72 26.24 37.51ZM26.24 37.51C26.94 34.95 29.79 33.54 32.51 33.93C31.46 36.47 28.80 38.21 26.24 37.51ZM31.75 27.69C29.65 25.93 29.51 22.62 31.00 20.21C32.94 22.28 33.46 25.55 31.75 27.69ZM31.75 27.69C33.09 25.65 35.98 25.23 38.24 26.34C36.60 28.26 33.78 29.02 31.75 27.69ZM36.86 22.42C36.61 19.22 39.29 16.79 42.56 16.52C42.40 19.79 40.07 22.56 36.86 22.42ZM72.49 83.76C74.06 87.66 78.84 89.44 83.08 88.41C80.97 84.59 76.42 82.28 72.49 83.76ZM72.49 83.76C76.10 82.77 78.09 78.75 77.54 74.91C73.96 76.39 71.50 80.15 72.49 83.76ZM82.31 78.25C84.85 81.29 89.65 81.49 93.15 79.33C90.14 76.53 85.40 75.78 82.31 78.25ZM82.31 78.25C85.26 76.31 85.87 72.13 84.26 68.85C81.48 71.22 80.38 75.30 82.31 78.25ZM89.95 69.97C93.10 71.95 97.43 70.73 99.93 67.80C96.44 66.17 91.99 66.87 89.95 69.97ZM89.95 69.97C92.02 67.39 91.35 63.48 88.96 61.03C87.17 63.94 87.37 67.90 89.95 69.97ZM94.66 59.74C98.02 60.58 101.52 58.26 102.89 54.93C99.32 54.49 95.57 56.40 94.66 59.74ZM94.66 59.74C95.75 56.85 94.03 53.57 91.20 52.08C90.44 55.19 91.77 58.65 94.66 59.74ZM95.97 48.56C99.19 48.33 101.61 45.27 101.87 41.93C98.59 42.57 95.82 45.33 95.97 48.56ZM95.97 48.56C96.10 45.69 93.64 43.28 90.71 42.78C90.94 45.74 93.10 48.42 95.97 48.56ZM93.76 37.51C96.53 36.40 97.79 33.01 97.06 30.01C94.35 31.51 92.71 34.72 93.76 37.51ZM93.76 37.51C93.06 34.95 90.21 33.54 87.49 33.93C88.54 36.47 91.20 38.21 93.76 37.51ZM88.25 27.69C90.35 25.93 90.49 22.62 89.00 20.21C87.06 22.28 86.54 25.55 88.25 27.69ZM88.25 27.69C86.91 25.65 84.02 25.23 81.76 26.34C83.40 28.26 86.22 29.02 88.25 27.69ZM83.14 22.42C83.39 19.22 80.71 16.79 77.44 16.52C77.60 19.79 79.93 22.56 83.14 22.42Z" fill="url(#lg)"/><svg x="44.5" y="29" width="31" height="35.8" viewBox="0 0 100 115.47"><g fill="none" stroke="url(#lq)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="5" d="M63.42 103.99 50 111.73 3.23 84.73 3.23 30.73 50 3.73 96.77 30.73 96.77 84.73 83.34 92.49"/><path stroke-width="11.5" stroke-linecap="butt" d="M54.24 82.28 50 84.73 26.62 71.23 26.62 44.23 50 30.73 73.38 44.23 73.38 71.23 69.14 73.69"/><path stroke-width="11.5" d="M56 68.13 77.5 105.37"/></g></svg><g class="tw" fill="#fff"><path d="M60 3.5 61 7l3.5 1-3.5 1-1 3.5-1-3.5L55.5 8 59 7Z"/><path d="M21 11.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7Z"/><path d="M99 13.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7Z"/></g></svg>
+<h1><span data-l="tr">Şeref listesi</span><span data-l="en">Hall of fame</span></h1>
+<p class="lead"><span data-l="tr">Bu siteyi daha güvenli yapanlar ve gizli CTF'in son bayrağına ulaşanlar burada.</span><span data-l="en">The people who made this site safer, and everyone who reached the last flag of the hidden CTF.</span></p>
+</div>
+
+<section class="panel" aria-labelledby="h-sec">
+<div class="ph"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/></g></svg></span><h2 id="h-sec"><span data-l="tr">Güvenlik bildirimleri</span><span data-l="en">Security reports</span></h2></div>
+<!-- Yeni kayıt / new entry (listeyi doldurunca boş durum kendiliğinden gizlenir):
+<li><b>Ad Soyad</b><span>2027-01-15 · Bulgu türü</span></li> -->
+<ol class="hof"></ol>
+<div class="empty">
+<ol class="ghost" aria-hidden="true"><li></li><li></li><li></li></ol>
+<p><b data-l="tr">Henüz bildirilen bir açık yok.</b><b data-l="en">No vulnerabilities reported yet.</b></p>
+<p data-l="tr">Bir şey bulursan <a href="../.well-known/security.txt">security.txt</a> dosyasındaki adrese yaz. Doğrulanan her bildirim, istersen adınla burada yer alır.</p>
+<p data-l="en">Found something? Write to the address in <a href="../.well-known/security.txt">security.txt</a>. Every confirmed report can be listed here with your name, if you like.</p>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="h-ctf">
+<div class="ph"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4"/><path d="M5.5 4.5h11.5l-2.2 4 2.2 4H5.5"/></g></svg></span><h2 id="h-ctf"><span data-l="tr">CTF'i bitirenler</span><span data-l="en">CTF finishers</span></h2></div>
+<!-- Yeni kayıt / new entry: <li><b>Ad Soyad</b><span>2027-01-15</span></li> -->
+<ol class="hof"></ol>
+<div class="empty">
+<ol class="ghost" aria-hidden="true"><li></li><li></li><li></li></ol>
+<p><b data-l="tr">Dört bayrağın hepsini bulan henüz yok.</b><b data-l="en">Nobody has found all four flags yet.</b></p>
+<p data-l="tr">Ana sayfadaki terminali aç (<kbd>Ctrl</kbd> + <kbd>`</kbd>) ve <code>ctf</code> yaz. Hepsini bulunca bana yaz, adını buraya ekleyeyim.</p>
+<p data-l="en">Open the terminal on the home page (<kbd>Ctrl</kbd> + <kbd>`</kbd>) and type <code>ctf</code>. Once you have them all, write to me and I'll add your name here.</p>
+</div>
+</section>
+</main>
+<footer><p>© 2026 Ayberk İlbaş · QSGAI · <a href="../"><span data-l="tr">Ana sayfa</span><span data-l="en">Home</span></a></p></footer>
+<script>try{var l=localStorage.getItem("ai-site-lang");if(l==="en"||(!l&&!(navigator.language||"").toLowerCase().startsWith("tr"))){document.documentElement.lang="en";document.title="Hall of fame · Ayberk İlbaş"}}catch(e){}</script>
+<script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(function(){})</script>
+</body>
+</html>
