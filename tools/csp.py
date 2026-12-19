@@ -22,9 +22,11 @@ for f in sorted(root.rglob("*.html")):
     if any(p.startswith(("_", ".")) for p in rel.parts) or rel.parts[0] == "tools":
         continue
     raw = f.read_bytes()
-    s = raw.decode("utf-8")
-    if b"\r" in raw:
-        sys.exit(f"{rel}: CRLF satır sonu var, LF olmalı / has CRLF line endings, needs LF")
+    crlf = b"\r\n" in raw
+    # Tarayıcı HTML'i okurken CRLF'yi LF'ye çevirir; özetler de LF metin üzerinden hesaplanır.
+    # Windows'ta git (core.autocrlf) dosyaları CRLF açabilir; araç iki durumda da doğru çalışır.
+    # Browsers turn CRLF into LF while parsing HTML, so hashes use LF text; CRLF checkouts work too.
+    s = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     hashes = []
     for m in SCRIPT.finditer(s):
         attrs = m.group(1) or ""
@@ -41,7 +43,7 @@ for f in sorted(root.rglob("*.html")):
         print(f"::error file={rel.as_posix()}::CSP özetleri güncel değil, python tools/csp.py çalıştır / stale CSP hashes, run python tools/csp.py")
         continue
     if new != s:
-        f.write_text(new, encoding="utf-8", newline="\n")
+        f.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
     print(f"{rel}: {len(hashes)} betik / scripts")
 
 if stale:
