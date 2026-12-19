@@ -47,9 +47,14 @@ jobs:
               --output-path="$out/$1" --chrome-flags="--headless=new --no-sandbox" --quiet
           }
           lh desktop--home / --preset=desktop
-          lh desktop--simdi /simdi/ --preset=desktop
-          lh desktop--yazi /yazilar/bu-site-nasil-korunuyor/ --preset=desktop
-          lh desktop--tesekkurler /tesekkurler/ --preset=desktop
+          # robots.txt tüm site için tek dosya ve ana sayfada denetleniyor. Lighthouse onu sayfanın CSP'siyle
+          # indiriyor; alt sayfalarda connect-src olmadığı için indirme engellenir ve SEO haksız yere düşer.
+          # robots.txt is site-wide and checked on the home page. Lighthouse fetches it under the page's CSP, and the
+          # subpages have no connect-src, so the fetch is blocked and SEO drops for no real reason.
+          sub=(--preset=desktop --skip-audits=robots-txt)
+          lh desktop--simdi /simdi/ "${sub[@]}"
+          lh desktop--yazi /yazilar/bu-site-nasil-korunuyor/ "${sub[@]}"
+          lh desktop--tesekkurler /tesekkurler/ "${sub[@]}"
           lh mobile--home /
           python tools/lh.py "$out" "$out/lighthouse.json" --prev https://ayberkilbas00.github.io/lighthouse.json
       - name: Lighthouse raporları / reports

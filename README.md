@@ -18,7 +18,7 @@ Statik bir site (HTML, CSS, JavaScript), Türkçe ve İngilizce. Derleme adımı
 - `tools/check.py`: bağlantıları, dosyaları, site haritasını ve beslemeyi denetler (`python tools/check.py`)
 - `tools/links.py`: dış bağlantıları ve canlı sitenin temel adreslerini denetler (`python tools/links.py`)
 - `tools/lh.py`: Lighthouse raporlarını özetler, önceki yayınla karşılaştırır ve `lighthouse.json` dosyasını yazar
-- `.github/workflows/site.yml`: her gönderimde bu denetimleri, HTML doğrulamasını ve Lighthouse ölçümünü çalıştırır; `main` dalında denetim geçerse siteyi GitHub Pages'e yayınlar, geçmezse yayın durur. Ölçüm sonucu `lighthouse.json` olarak siteyle birlikte yayınlanır ve röntgen modunda görünür
+- `.github/workflows/site.yml`: her gönderimde bu denetimleri, HTML doğrulamasını ve Lighthouse ölçümünü çalıştırır; `main` dalında denetim geçerse siteyi GitHub Pages'e yayınlar, geçmezse yayın durur. Ölçüm sonucu `lighthouse.json` olarak siteyle birlikte yayınlanır ve röntgen modunda görünür. robots.txt denetimi yalnızca ana sayfada yapılır: Lighthouse bu dosyayı sayfanın CSP'siyle indirdiği için `connect-src` içermeyen alt sayfalarda indirme engellenir
 - `.github/workflows/bakim.yml`: her pazartesi sabahı CSP özetlerini, `security.txt` süresini, dış bağlantıları ve canlı siteyi denetler
 - `.github/dependabot.yml`: GitHub Actions sürümlerini haftada bir denetler ve güncelleme için çekme isteği açar
 - `.github/SECURITY.md`: güvenlik açığı bildirme yolu (Türkçe ve İngilizce)
