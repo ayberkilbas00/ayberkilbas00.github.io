@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PL0Njn8y8rjE8XvkzU+FRCcg6RfF+1p+JCajdOBnZVA=' 'sha256-hGXUWb389xABs2bfI2h/v4/UjmnvMpaEhDtOKd0UgZ8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PL0Njn8y8rjE8XvkzU+FRCcg6RfF+1p+JCajdOBnZVA=' 'sha256-NF+ks1AYd24NG2nqSEXywGVK7WxAbJ+ZktpOQ8k0FKg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayberk İlbaş</title>
@@ -108,8 +108,8 @@ h1{font-size:clamp(42px,6vw,52px);font-weight:700}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line2);background:rgba(20,15,48,.55);color:var(--ink);text-decoration:none;font:600 16px/1 var(--text);text-shadow:none;cursor:pointer;transition:background .2s,border-color .2s}
 .btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.42)}
-.btn.pri{background:#d92a55;border-color:#d92a55}
-.btn.pri:hover{background:#e63d67;border-color:#e63d67}
+.btn.pri{color:#fff;background:#d02452;border-color:#d02452}
+.btn.pri:hover{background:#dc2d5a;border-color:#dc2d5a}
 .btn svg{width:18px;height:18px;flex:none}
 .social{display:flex;gap:10px;margin-top:22px;padding:0;list-style:none}
 .social a{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);transition:color .2s,border-color .2s}
@@ -151,7 +151,7 @@ h2{font-size:clamp(32px,4.2vw,44px)}
 .path{display:flex;align-items:flex-start;margin-top:12px}
 .step{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
 .step b{display:grid;place-items:center;min-width:58px;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);font:600 13px/1 var(--text);color:var(--ink)}
-.step.ok b{background:#d92a55;border-color:#d92a55}
+.step.ok b{color:#fff;background:#d02452;border-color:#d02452}
 .path i{flex:1;min-width:10px;height:1px;margin:15px 6px 0;background:var(--line2)}
 
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;margin-top:36px;align-items:start}
@@ -234,8 +234,12 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 @keyframes sway{from{transform:translate3d(-2.5%,0,0) scale(1.05)}to{transform:translate3d(2.5%,-2%,0) scale(1.09)}}
 @keyframes sway2{from{transform:translate3d(3%,1%,0) scale(1.07)}to{transform:translate3d(-3%,-1%,0) scale(1.03)}}
 @keyframes tw{from{opacity:.12}to{opacity:1}}
-#sky{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;display:block;pointer-events:none}
+#sky{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;display:block;pointer-events:none;opacity:0;transition:opacity .6s}
+#sky.on{opacity:1}
 .gl .fb{display:none}
+.fb.au{transition:opacity 1s}
+.glp .fb.au{opacity:0}
+@media (prefers-reduced-motion:reduce){#sky,.fb.au{transition:none}}
 .ridge{scale:1.06;transform-origin:50% 100%}
 .cglow{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(closest-side,rgba(155,123,255,.14),rgba(255,79,120,.05) 60%,transparent);z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s}
 .cglow.on{opacity:1}
@@ -1105,33 +1109,39 @@ col+=vec3(1.,.9,.97)*met(p,t,asp)*uI*(1.-.6*bl);
 col*=1.-.25*pow(length(u-.5)*1.2,2.);
 gl_FragColor=vec4(col,1.);}`;
 
-const SKY = (() => {
+// Shaders compile off the main thread where KHR_parallel_shader_compile exists: nothing asks for
+// a compile or link result until the browser says it is done, so the first frames never block.
+const glProgram = (gl, src, done) => {
+  const ext = gl.getExtension("KHR_parallel_shader_compile");
+  const pr = gl.createProgram();
+  [[gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"], [gl.FRAGMENT_SHADER, src]].forEach(([type, s]) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, s);
+    gl.compileShader(sh);
+    gl.attachShader(pr, sh);
+  });
+  gl.bindAttribLocation(pr, 0, "p");
+  gl.linkProgram(pr);
+  const check = () => {
+    if (gl.isContextLost()) return done(null);
+    if (ext && !gl.getProgramParameter(pr, ext.COMPLETION_STATUS_KHR)) return void requestAnimationFrame(check);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return done(null);
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    done(pr);
+  };
+  if (ext) requestAnimationFrame(check); else setTimeout(check, 0);
+};
+
+let SKY = (() => {
   const c = document.createElement("canvas");
   let gl = null;
   try { gl = c.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch (e) {}
   if (!gl) return null;
-  const mk = (type, src) => {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
-  };
-  const vs = mk(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}");
-  const fs = mk(gl.FRAGMENT_SHADER, FS);
-  if (!vs || !fs) return null;
-  const pr = gl.createProgram();
-  gl.attachShader(pr, vs);
-  gl.attachShader(pr, fs);
-  gl.bindAttribLocation(pr, 0, "p");
-  gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-  gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const U = {};
-  "uR uT uP uS uN uH uB uI uW".split(" ").forEach(k => { U[k] = gl.getUniformLocation(pr, k); });
+  let U = null;
   let scale = innerWidth < 760 ? 0.55 : 0.6;
   let lost = false;
   const fit = () => {
@@ -1141,16 +1151,25 @@ const SKY = (() => {
   };
   c.id = "sky";
   c.setAttribute("aria-hidden", "true");
-  c.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; root.classList.remove("gl"); c.remove(); });
-  document.body.prepend(c);
-  root.classList.add("gl");
-  fit();
+  c.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; root.classList.remove("gl", "glp"); c.remove(); });
+  root.classList.add("glp");
+  glProgram(gl, FS, pr => {
+    if (!pr) { SKY = null; root.classList.remove("gl", "glp"); c.remove(); return; }
+    U = {};
+    "uR uT uP uS uN uH uB uI uW".split(" ").forEach(k => { U[k] = gl.getUniformLocation(pr, k); });
+    if (!motion()) queueStill();
+  });
   return {
     fit,
     get scale() { return scale; },
     set scale(s) { scale = s; fit(); },
     draw(t, px, py, s, n, hb, b, i, w) {
-      if (lost) return;
+      if (lost || !U) return;
+      if (!c.isConnected) {
+        document.body.prepend(c);
+        fit();
+        requestAnimationFrame(() => { c.classList.add("on"); setTimeout(() => root.classList.replace("glp", "gl"), motion() ? 650 : 0); });
+      }
       gl.uniform2f(U.uR, c.width, c.height);
       gl.uniform1f(U.uT, t);
       gl.uniform2f(U.uP, px, py);
@@ -1251,32 +1270,17 @@ col=ramp(dot(mp.xy,vec2(.55,-.55))+.5)*hl;
 al=max(al,max(col.r,max(col.g,col.b)));
 gl_FragColor=vec4(col,al);}`;
 
-const makeEmblem = (canvas, scale) => {
+const makeEmblem = (canvas, scale, fail) => {
   let gl = null;
   try { gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch (e) {}
   if (!gl) return null;
-  const mk = (type, src) => {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
-  };
-  const vs = mk(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}");
-  const fs = mk(gl.FRAGMENT_SHADER, EFS);
-  if (!vs || !fs) return null;
-  const pr = gl.createProgram();
-  gl.attachShader(pr, vs);
-  gl.attachShader(pr, fs);
-  gl.bindAttribLocation(pr, 0, "p");
-  gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-  gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const U = {};
-  "uR uA uT uI uK uD".split(" ").forEach(k => { U[k] = gl.getUniformLocation(pr, k); });
+  let U = null;
+  glProgram(gl, EFS, pr => {
+    if (!pr) return fail();
+    U = {};
+    "uR uA uT uI uK uD".split(" ").forEach(k => { U[k] = gl.getUniformLocation(pr, k); });
+    if (!motion()) queueStill();
+  });
   const fit = () => {
     const w = Math.max(1, Math.round(canvas.clientWidth * scale));
     const h = Math.max(1, Math.round(canvas.clientHeight * scale));
@@ -1287,6 +1291,7 @@ const makeEmblem = (canvas, scale) => {
     get scale() { return scale; },
     set scale(s) { scale = s; fit(); },
     draw(t, yaw, pitch, intro, kick, dawn) {
+      if (!U) return;
       gl.uniform2f(U.uR, canvas.width, canvas.height);
       gl.uniform2f(U.uA, yaw, pitch);
       gl.uniform1f(U.uT, t);
@@ -1311,11 +1316,12 @@ let EMB = (() => {
   cv.className = "emb";
   cv.setAttribute("aria-hidden", "true");
   hexw.append(cv);
-  const e = makeEmblem(cv, Math.min(devicePixelRatio || 1, fine.matches ? 1.5 : 1));
+  const off = () => { EMB = null; hexw.classList.remove("g3"); cv.remove(); };
+  const e = makeEmblem(cv, Math.min(devicePixelRatio || 1, fine.matches ? 1.5 : 1), off);
   if (!e) { cv.remove(); return null; }
   hexw.classList.add("g3");
   e.fit();
-  cv.addEventListener("webglcontextlost", ev => { ev.preventDefault(); EMB = null; hexw.classList.remove("g3"); cv.remove(); });
+  cv.addEventListener("webglcontextlost", ev => { ev.preventDefault(); off(); });
   hexw.addEventListener("pointerdown", () => { embK = boostT = performance.now(); });
   return e;
 })();
