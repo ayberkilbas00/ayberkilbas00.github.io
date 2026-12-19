@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PL0Njn8y8rjE8XvkzU+FRCcg6RfF+1p+JCajdOBnZVA=' 'sha256-NF+ks1AYd24NG2nqSEXywGVK7WxAbJ+ZktpOQ8k0FKg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PL0Njn8y8rjE8XvkzU+FRCcg6RfF+1p+JCajdOBnZVA=' 'sha256-GNeFo14IzMjqrN1S+s8bytZjn75P61ArGpy31IDscVo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayberk İlbaş</title>
@@ -1109,6 +1109,7 @@ col+=vec3(1.,.9,.97)*met(p,t,asp)*uI*(1.-.6*bl);
 col*=1.-.25*pow(length(u-.5)*1.2,2.);
 gl_FragColor=vec4(col,1.);}`;
 
+// No WebGL on software renderers (failIfMajorPerformanceCaveat): the CSS sky and SVG emblem are smoother there.
 // Shaders compile off the main thread where KHR_parallel_shader_compile exists: nothing asks for
 // a compile or link result until the browser says it is done, so the first frames never block.
 const glProgram = (gl, src, done) => {
@@ -1139,7 +1140,7 @@ const glProgram = (gl, src, done) => {
 let SKY = (() => {
   const c = document.createElement("canvas");
   let gl = null;
-  try { gl = c.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch (e) {}
+  try { gl = c.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true }); } catch (e) {}
   if (!gl) return null;
   let U = null;
   let scale = innerWidth < 760 ? 0.55 : 0.6;
@@ -1272,7 +1273,7 @@ gl_FragColor=vec4(col,al);}`;
 
 const makeEmblem = (canvas, scale, fail) => {
   let gl = null;
-  try { gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch (e) {}
+  try { gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true }); } catch (e) {}
   if (!gl) return null;
   let U = null;
   glProgram(gl, EFS, pr => {
