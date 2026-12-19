@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GsULCqtEx6RlINJYQtAZVT9TA3//NSjFfS+4iTJ0i8=' 'sha256-hE0k6Mr3shSMQRw/xHeyUDB1HsoLPG0/KQlIvhJYPvg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kapsam dışı · Ayberk İlbaş</title>
+<meta name="description" content="Bu sayfa bulunamadı. This page could not be found.">
+<meta name="theme-color" content="#08061a">
+<script>try{if(localStorage.getItem("ai-theme")==="dawn")document.documentElement.setAttribute("data-sky","dawn")}catch(e){}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Sora;font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/sora-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Sora;font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/sora-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:dark;--bg:#08061a;--ink:#f4f1ff;--soft:#d7d0f1;--mute:#a59dc9;--rose:#ff4f78;--rose2:#ff8fab;--vio:#9b7bff;--vio2:#c3b3ff;--blue:#5b9dff;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.26);--disp:"Sora","Inter",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+:root[data-sky=dawn]{--bg:#100a22;--vio2:#f1c9ff;--rose2:#ffa3b0;--blue:#ffab73}
+html[lang=en] [data-l=tr],html[lang=tr] [data-l=en]{display:none!important}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vto .45s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vti .7s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(brand),::view-transition-group(post-title){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes vto{to{opacity:0;transform:scale(.985);filter:blur(8px)}}
+@keyframes vti{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.brand{view-transition-name:brand}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font:400 17px/1.65 var(--text);color:var(--soft)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1080px,100%);margin:0 auto;padding:14px max(5vw,16px)}
+.brand,.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:600 17px/1 var(--disp)}
+.brand svg{width:26px;height:30px;flex:none}
+.back{padding:0 18px;border:1px solid var(--line2);border-radius:999px;font:600 15px/1 var(--text)}
+.back:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--vio2);outline-offset:3px}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(#0c0828,var(--bg) 72%)}
+[data-sky=dawn] .sky{background:linear-gradient(#2a1240,#1a0e30 40%,var(--bg) 78%)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.au{position:absolute;left:-25%;right:-25%;height:62%;filter:blur(46px)}
+.au1{top:-4%;opacity:.8;background:radial-gradient(42% 36% at 28% 62%,rgba(255,79,120,.55),transparent 70%),radial-gradient(40% 34% at 58% 46%,rgba(155,123,255,.55),transparent 70%),radial-gradient(36% 30% at 84% 56%,rgba(91,157,255,.42),transparent 70%)}
+.au2{top:10%;opacity:.5;background:radial-gradient(36% 28% at 18% 42%,rgba(155,123,255,.5),transparent 70%),radial-gradient(40% 32% at 70% 50%,rgba(255,143,171,.42),transparent 70%)}
+[data-sky=dawn] .au{filter:blur(46px) hue-rotate(-28deg) saturate(1.15)}
+.sky .ridge{top:auto;height:24vh;min-height:150px}
+.ridge .front{fill:var(--bg)}
+main{flex:1;display:grid;place-items:center;align-content:center;width:min(760px,100%);margin:0 auto;padding:clamp(16px,4vw,40px) max(5vw,16px) max(170px,26vh);text-align:center}
+.code{display:flex;align-items:center;justify-content:center;gap:.05em;margin:0;font:600 clamp(92px,19vw,168px)/1 var(--disp);letter-spacing:-.02em}
+.code span{background:linear-gradient(170deg,#fff 20%,var(--vio2) 60%,var(--rose2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 40px rgba(155,123,255,.35))}
+.code svg{width:auto;height:.84em;margin:0 .02em;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,79,120,.45))}
+h1{margin:22px 0 0;font:600 clamp(28px,5vw,40px)/1.15 var(--disp);letter-spacing:-.01em;color:var(--ink)}
+.lead{max-width:32em;margin:14px auto 0;font-size:18px;line-height:1.6}
+.req{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:26px 0 0;padding:7px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(13,10,36,.62);font:500 14px/1.2 var(--mono)}
+.req .m,.req .st{flex:none;padding:6px 10px;border-radius:999px;font-weight:600}
+.req .m{background:rgba(155,123,255,.18);color:#ddd2ff}
+.req .st{background:rgba(255,79,120,.17);color:#ffd0db}
+.req code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;color:var(--ink)}
+.joke{margin:18px auto 0;max-width:30em;color:var(--mute);font-size:16px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);background:rgba(20,15,48,.55);color:var(--ink);text-decoration:none;font:600 16px/1 var(--text);transition:background .2s,border-color .2s}
+.btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.42)}
+.btn.pri{color:#fff;background:#d02452;border-color:#d02452;box-shadow:0 12px 32px -14px rgba(217,42,85,.85)}
+.btn.pri:hover{background:#dc2d5a;border-color:#dc2d5a}
+.btn svg{width:18px;height:18px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+.au1{animation:sway 24s ease-in-out infinite alternate}
+.au2{animation:sway2 32s ease-in-out infinite alternate}
+.code svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.65,0,.35,1) .25s forwards}
+.code svg path+path{animation-delay:.6s}
+.code svg path+path+path{animation-delay:.9s}
+.code span{animation:pin .9s cubic-bezier(.2,.8,.2,1) both}
+.code span:last-child{animation-delay:.12s}
+h1,.lead,.req,.joke,.cta{animation:pin .9s cubic-bezier(.2,.8,.2,1) .35s both}
+.lead{animation-delay:.45s}
+.req{animation-delay:.55s}
+.joke{animation-delay:.65s}
+.cta{animation-delay:.75s}
+}
+@keyframes sway{from{transform:translate3d(-3%,0,0) scale(1.05)}to{transform:translate3d(3%,-2%,0) scale(1.1)}}
+@keyframes sway2{from{transform:translate3d(3%,1%,0) scale(1.08)}to{transform:translate3d(-3%,-1%,0) scale(1.02)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pin{from{opacity:0;transform:translateY(18px)}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+<div class="au au1"></div><div class="au au2"></div>
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><g fill="#fff"><circle cx="126" cy="227" r="0.4" opacity="0.36"/><circle cx="859" cy="186" r="0.8" opacity="0.37"/><circle cx="1271" cy="374" r="0.9" opacity="0.65"/><circle cx="258" cy="328" r="1.2" opacity="0.42"/><circle cx="203" cy="283" r="0.5" opacity="0.57"/><circle cx="385" cy="26" r="0.8" opacity="0.83"/><circle cx="786" cy="117" r="0.5" opacity="0.36"/><circle cx="1426" cy="427" r="1.1" opacity="0.66"/><circle cx="1226" cy="62" r="1.3" opacity="0.84"/><circle cx="426" cy="409" r="0.8" opacity="0.73"/><circle cx="362" cy="110" r="1.5" opacity="0.44"/><circle cx="345" cy="145" r="1.0" opacity="0.43"/><circle cx="62" cy="198" r="0.9" opacity="0.31"/><circle cx="1420" cy="64" r="1.0" opacity="0.93"/><circle cx="1141" cy="498" r="1.4" opacity="0.74"/><circle cx="794" cy="318" r="0.7" opacity="0.91"/><circle cx="674" cy="398" r="0.6" opacity="0.36"/><circle cx="794" cy="549" r="0.9" opacity="0.46"/><circle cx="588" cy="549" r="0.6" opacity="0.57"/><circle cx="999" cy="141" r="0.9" opacity="0.44"/><circle cx="1175" cy="54" r="0.5" opacity="0.57"/><circle cx="1095" cy="444" r="1.4" opacity="0.58"/><circle cx="158" cy="288" r="1.2" opacity="0.60"/><circle cx="978" cy="263" r="1.0" opacity="0.89"/><circle cx="560" cy="294" r="0.9" opacity="0.93"/><circle cx="1317" cy="204" r="0.9" opacity="0.54"/><circle cx="156" cy="237" r="1.1" opacity="0.54"/><circle cx="738" cy="84" r="1.4" opacity="0.75"/><circle cx="21" cy="171" r="1.2" opacity="0.88"/><circle cx="843" cy="43" r="1.0" opacity="0.32"/><circle cx="204" cy="140" r="1.1" opacity="0.52"/><circle cx="177" cy="274" r="1.2" opacity="0.46"/><circle cx="1140" cy="3" r="0.9" opacity="0.31"/><circle cx="1024" cy="126" r="1.4" opacity="0.83"/><circle cx="568" cy="10" r="0.6" opacity="0.92"/><circle cx="697" cy="477" r="1.4" opacity="0.47"/><circle cx="980" cy="300" r="1.0" opacity="0.53"/><circle cx="612" cy="549" r="1.2" opacity="0.63"/><circle cx="586" cy="229" r="0.9" opacity="0.74"/><circle cx="895" cy="423" r="1.3" opacity="0.40"/><circle cx="1080" cy="331" r="0.9" opacity="0.81"/><circle cx="1418" cy="330" r="0.7" opacity="0.36"/><circle cx="856" cy="123" r="1.0" opacity="0.94"/><circle cx="1254" cy="86" r="0.6" opacity="0.70"/><circle cx="222" cy="87" r="0.7" opacity="0.62"/><circle cx="730" cy="137" r="0.5" opacity="0.66"/><circle cx="248" cy="149" r="1.4" opacity="0.95"/><circle cx="20" cy="470" r="1.1" opacity="0.93"/><circle cx="999" cy="175" r="1.0" opacity="0.65"/><circle cx="1028" cy="272" r="1.0" opacity="0.84"/><circle cx="936" cy="322" r="1.4" opacity="0.57"/><circle cx="384" cy="79" r="1.0" opacity="0.50"/><circle cx="1146" cy="265" r="0.5" opacity="0.55"/><circle cx="932" cy="461" r="1.2" opacity="0.36"/><circle cx="1074" cy="348" r="1.2" opacity="0.63"/><circle cx="1379" cy="309" r="1.0" opacity="0.92"/><circle cx="822" cy="405" r="1.2" opacity="0.88"/><circle cx="1060" cy="146" r="0.7" opacity="0.44"/><circle cx="927" cy="433" r="1.4" opacity="0.55"/><circle cx="1190" cy="359" r="0.5" opacity="0.75"/><circle cx="1428" cy="23" r="1.3" opacity="0.55"/><circle cx="907" cy="43" r="1.3" opacity="0.73"/><circle cx="262" cy="251" r="1.4" opacity="0.68"/><circle cx="524" cy="118" r="1.5" opacity="0.31"/><circle cx="1410" cy="365" r="0.8" opacity="0.46"/><circle cx="704" cy="426" r="0.7" opacity="0.41"/><circle cx="1365" cy="20" r="1.0" opacity="0.85"/><circle cx="492" cy="345" r="0.5" opacity="0.37"/><circle cx="1223" cy="341" r="0.9" opacity="0.50"/><circle cx="1173" cy="281" r="0.9" opacity="0.79"/><circle cx="359" cy="352" r="0.7" opacity="0.89"/><circle cx="1303" cy="60" r="0.9" opacity="0.69"/><circle cx="40" cy="119" r="0.5" opacity="0.40"/><circle cx="1077" cy="277" r="1.0" opacity="0.94"/><circle cx="464" cy="438" r="0.8" opacity="0.62"/><circle cx="286" cy="96" r="0.9" opacity="0.60"/><circle cx="635" cy="468" r="0.8" opacity="0.35"/><circle cx="331" cy="268" r="0.9" opacity="0.95"/><circle cx="444" cy="12" r="1.0" opacity="0.82"/><circle cx="1030" cy="398" r="1.0" opacity="0.70"/><circle cx="49" cy="489" r="1.4" opacity="0.93"/><circle cx="20" cy="246" r="0.8" opacity="0.66"/><circle cx="700" cy="306" r="1.4" opacity="0.39"/><circle cx="468" cy="80" r="0.7" opacity="0.60"/><circle cx="489" cy="75" r="1.2" opacity="0.66"/><circle cx="1405" cy="102" r="1.0" opacity="0.90"/><circle cx="906" cy="312" r="1.5" opacity="0.77"/><circle cx="1304" cy="346" r="0.6" opacity="0.62"/><circle cx="701" cy="399" r="1.2" opacity="0.70"/><circle cx="431" cy="54" r="0.7" opacity="0.71"/></g></svg>
+<svg class="ridge" viewBox="0 520 1440 380" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b7a"/><stop offset="1" stop-color="#20164c"/></linearGradient><linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21174c"/><stop offset="1" stop-color="#120c30"/></linearGradient></defs>
+<path fill="url(#far)" d="M0 650Q90 600 170 628T340 585Q410 548 480 592T650 565Q730 530 815 586T990 560Q1070 515 1150 575T1310 552Q1385 540 1440 575V900H0Z"/>
+<path fill="none" stroke="#c3b3ff" stroke-opacity=".22" stroke-width="1.2" d="M0 650Q90 600 170 628T340 585Q410 548 480 592T650 565Q730 530 815 586T990 560Q1070 515 1150 575T1310 552Q1385 540 1440 575"/>
+<path fill="url(#mid)" d="M0 725Q130 660 250 702T500 672Q620 628 735 690T975 660Q1090 615 1210 680T1440 652V900H0Z"/>
+<path fill="none" stroke="#ff8fab" stroke-opacity=".3" stroke-width="1.5" d="M0 725Q130 660 250 702T500 672Q620 628 735 690T975 660Q1090 615 1210 680T1440 652"/>
+<path class="front" fill="#08061a" d="M0 808Q210 748 430 786T870 766Q1090 735 1250 772T1440 762V900H0Z"/>
+</svg>
+</div>
+<header class="top">
+<a class="brand" href="/"><svg viewBox="0 0 100 115.47" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="86" y2="110"><stop offset="0" stop-color="#c9b8ff"/><stop offset=".5" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="5" d="M63.42 103.99 50 111.73 3.23 84.73 3.23 30.73 50 3.73 96.77 30.73 96.77 84.73 83.34 92.49"/><path stroke-width="11.5" stroke-linecap="butt" d="M54.24 82.28 50 84.73 26.62 71.23 26.62 44.23 50 30.73 73.38 44.23 73.38 71.23 69.14 73.69"/><path stroke-width="11.5" d="M56 68.13 77.5 105.37"/></g></svg>Ayberk İlbaş</a>
+</header>
+<main>
+<div>
+<p class="code" aria-hidden="true"><span>4</span><svg viewBox="0 0 100 115.47"><defs><linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="86" y2="110"><stop offset="0" stop-color="#c9b8ff"/><stop offset=".5" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs><g fill="none" stroke="url(#g4)" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" stroke-width="5" d="M63.42 103.99 50 111.73 3.23 84.73 3.23 30.73 50 3.73 96.77 30.73 96.77 84.73 83.34 92.49"/><path pathLength="1" stroke-width="11.5" stroke-linecap="butt" d="M54.24 82.28 50 84.73 26.62 71.23 26.62 44.23 50 30.73 73.38 44.23 73.38 71.23 69.14 73.69"/><path pathLength="1" stroke-width="11.5" d="M56 68.13 77.5 105.37"/></g></svg><span>4</span></p>
+<h1><span class="sr">404. </span><span data-l="tr">Bu sayfa kapsam dışı</span><span data-l="en">This page is out of scope</span></h1>
+<p class="lead"><span data-l="tr">Aradığın sayfa burada yok. Adres yanlış yazılmış ya da sayfa taşınmış olabilir.</span><span data-l="en">The page you're looking for isn't here. The address may be mistyped, or the page may have moved.</span></p>
+<p class="req"><span class="m">GET</span><code id="path">/</code><span class="st">404</span></p>
+<p class="joke"><span data-l="tr">İyi bir pentest uzmanı kapsamın dışına çıkmaz; ben de seni geri götüreyim.</span><span data-l="en">A good pentester never leaves the scope, so let me take you back.</span></p>
+<div class="cta">
+<a class="btn pri" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="tr">Ana sayfaya dön</span><span data-l="en">Back to the home page</span></a>
+<a class="btn" href="/#writing"><span data-l="tr">Yazılar</span><span data-l="en">Writing</span></a>
+</div>
+</div>
+</main>
+<script>try{var l=localStorage.getItem("ai-site-lang");if(l==="en"||(!l&&!(navigator.language||"").toLowerCase().startsWith("tr"))){document.documentElement.lang="en";document.title="Out of scope · Ayberk İlbaş"}}catch(e){}var p=location.pathname;try{p=decodeURIComponent(p)}catch(e){}document.getElementById("path").textContent=p.length>60?p.slice(0,57)+"…":p</script>
+</body>
+</html>

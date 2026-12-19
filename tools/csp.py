@@ -2,6 +2,7 @@
 
 Satır içi bir betik her değiştiğinde çalıştır:  python tools/csp.py
 Updates the script-src hashes in each page's CSP meta tag. Run it after editing any inline script.
+--check: hiçbir şeyi değiştirmez, özetler güncel değilse 1 ile çıkar / changes nothing, exits 1 if a hash is stale.
 """
 import base64
 import hashlib
@@ -9,7 +10,10 @@ import pathlib
 import re
 import sys
 
-root = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
+args = [a for a in sys.argv[1:] if a != "--check"]
+check = "--check" in sys.argv[1:]
+stale = 0
+root = pathlib.Path(args[0]) if args else pathlib.Path(__file__).resolve().parent.parent
 SCRIPT = re.compile(r"<script(\s[^>]*)?>(.*?)</script>", re.S)
 META = re.compile(r'(<meta http-equiv="Content-Security-Policy" content="[^"]*?script-src )([^;"]*)')
 
@@ -31,6 +35,13 @@ for f in sorted(root.rglob("*.html")):
         print(f"{rel}: CSP yok, atlandı / no CSP, skipped")
         continue
     new = META.sub(lambda m: m.group(1) + (" ".join(hashes) or "'none'"), s, count=1)
+    if new != s and check:
+        stale += 1
+        print(f"::error file={rel.as_posix()}::CSP özetleri güncel değil, python tools/csp.py çalıştır / stale CSP hashes, run python tools/csp.py")
+        continue
     if new != s:
         f.write_text(new, encoding="utf-8", newline="\n")
     print(f"{rel}: {len(hashes)} betik / scripts")
+
+if stale:
+    sys.exit(1)

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GsULCqtEx6RlINJYQtAZVT9TA3//NSjFfS+4iTJ0i8=' 'sha256-dw1Hc9FY+Yj+qlrhfrGGp9bOUKWTFLSVSKPoE9fHGyI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GsULCqtEx6RlINJYQtAZVT9TA3//NSjFfS+4iTJ0i8=' 'sha256-83WLx1geMDgOOPN37WNIyVUbg9rqUS57XYyT2DcuMHk=' 'sha256-dw1Hc9FY+Yj+qlrhfrGGp9bOUKWTFLSVSKPoE9fHGyI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bu site nasıl korunuyor? · Ayberk İlbaş</title>
@@ -14,7 +14,15 @@
 <meta property="og:title" content="Bu site nasıl korunuyor?">
 <meta property="og:description" content="CSP, security.txt ve GitHub Pages'in sınırları: kendi siteme uyguladığım güvenlik ayarları.">
 <meta property="og:url" content="https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/">
-<meta property="og:image" content="https://ayberkilbas00.github.io/og-kart.jpg?v=2">
+<meta property="og:site_name" content="Ayberk İlbaş">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yazı kartı: Bu site nasıl korunuyor? CSP, security.txt ve GitHub Pages. Ayberk İlbaş">
+<meta property="article:published_time" content="2026-12-18">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -22,14 +30,16 @@
 <link rel="alternate" type="application/rss+xml" title="Ayberk İlbaş · Yazılar" href="/feed.xml">
 <link rel="preload" href="../../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bu site nasıl korunuyor?","alternativeHeadline":"How is this site protected?","description":"CSP, security.txt ve GitHub Pages'in sınırları: kendi siteme uyguladığım güvenlik ayarları.","datePublished":"2026-12-18","dateModified":"2026-12-19","inLanguage":["tr","en"],"image":"https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/og.jpg","mainEntityOfPage":"https://ayberkilbas00.github.io/yazilar/bu-site-nasil-korunuyor/","keywords":["CSP","security.txt","GitHub Pages"],"author":{"@type":"Person","name":"Ayberk İlbaş","url":"https://ayberkilbas00.github.io/"}}</script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Sora;font-style:normal;font-weight:500 700;font-display:swap;src:url(../../fonts/sora-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Sora;font-style:normal;font-weight:500 700;font-display:swap;src:url(../../fonts/sora-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-:root{color-scheme:dark;--bg:#08061a;--ink:#f4f1ff;--soft:#d7d0f1;--mute:#a59dc9;--rose:#ff4f78;--rose2:#ff8fab;--vio:#9b7bff;--vio2:#c3b3ff;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.26);--disp:"Sora","Inter",system-ui,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
+:root{color-scheme:dark;--bg:#08061a;--ink:#f4f1ff;--soft:#d7d0f1;--mute:#a59dc9;--rose:#ff4f78;--rose2:#ff8fab;--vio:#9b7bff;--vio2:#c3b3ff;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.26);--disp:"Sora","Inter",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 :root[data-sky=dawn]{--bg:#100a22;--vio2:#f1c9ff;--rose2:#ffa3b0}
+html[lang=en] [data-l=tr],html[lang=tr] [data-l=en]{display:none!important}
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:vto .45s cubic-bezier(.4,0,.2,1) both}
 ::view-transition-new(root){animation:vti .7s cubic-bezier(.2,.8,.2,1) both}
@@ -37,26 +47,42 @@
 @keyframes vto{to{opacity:0;transform:scale(.985);filter:blur(8px)}}
 @keyframes vti{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .brand{view-transition-name:brand}
 h1{view-transition-name:post-title}
 html{background:var(--bg);overflow-x:clip}
-body{margin:0;font:400 18px/1.75 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--soft);background:radial-gradient(60% 420px at 18% 0,rgba(255,79,120,.2),transparent 70%),radial-gradient(55% 380px at 85% 0,rgba(91,157,255,.16),transparent 70%),radial-gradient(80% 520px at 50% 0,rgba(155,123,255,.22),transparent 75%) no-repeat,var(--bg)}
+body{margin:0;font:400 18px/1.75 var(--text);color:var(--soft);background:radial-gradient(60% 420px at 18% 0,rgba(255,79,120,.2),transparent 70%),radial-gradient(55% 380px at 85% 0,rgba(91,157,255,.16),transparent 70%),radial-gradient(80% 520px at 50% 0,rgba(155,123,255,.22),transparent 75%) no-repeat,var(--bg)}
 [data-sky=dawn] body{background:radial-gradient(60% 420px at 18% 0,rgba(255,100,110,.24),transparent 70%),radial-gradient(55% 380px at 85% 0,rgba(255,160,100,.18),transparent 70%),radial-gradient(80% 520px at 50% 0,rgba(215,123,255,.2),transparent 75%) no-repeat,var(--bg)}
 a{color:var(--rose2);text-underline-offset:3px}
 a:hover{color:#ffc2d1}
-a:focus-visible{outline:2px solid var(--vio2);outline-offset:3px;border-radius:6px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1080px,100%);margin:0 auto;padding:14px max(5vw,16px)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--vio2);outline-offset:3px;border-radius:6px}
+.prog{position:fixed;left:0;right:0;top:0;z-index:10;height:3px;background:linear-gradient(90deg,var(--rose),var(--vio),#5b9dff);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1080px,100%);margin:0 auto;padding:14px max(5vw,16px)}
 .brand,.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:600 17px/1 var(--disp)}
-.brand svg{width:26px;height:30px}
-.back{padding:0 18px;border:1px solid var(--line2);border-radius:999px;font:600 15px/1 "Inter",sans-serif}
+.brand svg{width:26px;height:30px;flex:none}
+.tbar{display:flex;align-items:center;gap:10px}
+.back{padding:0 18px;border:1px solid var(--line2);border-radius:999px;font:600 15px/1 var(--text);white-space:nowrap}
 .back:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.lang{display:flex;flex:none;padding:2px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)}
+.lang button{min-width:44px;min-height:40px;border:0;border-radius:999px;background:none;color:var(--soft);font:600 14px/1 var(--text);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (max-width:520px){.brand span{display:none}.back{padding:0 14px}}
 article{width:min(740px,100%);margin:0 auto;padding:clamp(36px,7vw,72px) max(5vw,16px) 40px}
 .meta{margin:0;color:var(--mute);font-size:15px}
 h1{margin:14px 0 0;font:600 clamp(36px,6.4vw,54px)/1.08 var(--disp);letter-spacing:-.01em;color:var(--ink)}
 .lead{margin:22px 0 0;font-size:21px;line-height:1.6;color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
 .tags li{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:14px;line-height:1.4}
-h2{margin:2.2em 0 .6em;font:600 clamp(24px,3.6vw,28px)/1.25 var(--disp);color:var(--ink)}
+.toc{margin:30px 0 0;padding:18px 22px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04)}
+.toc p{margin:0 0 6px;font:600 13px/1.4 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:12px;padding:7px 0;color:var(--soft);font-size:16px;line-height:1.45;text-decoration:none;transition:color .2s}
+.toc a::before{content:counter(t,decimal-leading-zero);flex:none;width:22px;padding-top:.15em;font:600 12.5px/1.45 var(--mono);color:rgba(255,143,171,.65)}
+.toc a:hover,.toc a[aria-current]{color:var(--ink)}
+.toc a[aria-current]::before{color:var(--rose2)}
+@media (min-width:1320px){.toc{position:fixed;top:118px;left:calc(50% + 400px);width:230px;margin:0;padding:0;border:0;background:none}.toc a{font-size:15px;padding:6px 0 6px 12px;border-left:2px solid var(--line)}.toc a[aria-current]{border-left-color:var(--rose2)}}
+h2{margin:2.2em 0 .6em;font:600 clamp(24px,3.6vw,28px)/1.25 var(--disp);color:var(--ink);scroll-margin-top:24px}
 p{margin:0 0 1.1em}
 ul.list{margin:0 0 1.2em;padding-left:1.2em}
 ul.list li{margin:.45em 0}
@@ -66,6 +92,12 @@ code{padding:.12em .42em;border-radius:7px;background:rgba(255,255,255,.08);font
 pre{margin:0 0 1.4em;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(13,10,36,.88);white-space:pre-wrap;overflow-wrap:anywhere}
 pre code{padding:0;background:none;font-size:14.5px;line-height:1.7;color:#e7e0ff}
 pre .k{color:var(--rose2)}
+.codebox{margin:0 0 1.4em;border:1px solid var(--line);border-radius:16px;background:rgba(13,10,36,.88);overflow:hidden}
+.codebox pre{margin:0;border:0;border-radius:0;background:none}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 18px;border-bottom:1px solid var(--line);font:500 13px/1.3 var(--mono);color:var(--mute)}
+.cp{min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.05);color:var(--soft);font:600 13px/1 var(--text);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.cp:hover{color:var(--ink);background:rgba(255,255,255,.1)}
+.cp.ok{color:#c9f5dc;border-color:rgba(80,220,150,.45)}
 .note{margin:1.6em 0;padding:18px 20px;border:1px solid rgba(195,179,255,.35);border-radius:16px;background:rgba(155,123,255,.1)}
 .note p:last-child{margin:0}
 footer{width:min(740px,100%);margin:0 auto;padding:28px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
@@ -73,21 +105,33 @@ footer p{margin:0}
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 <header class="top">
-<a class="brand" href="../../"><svg viewBox="0 0 100 115.47" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="86" y2="110"><stop offset="0" stop-color="#c9b8ff"/><stop offset=".5" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="5" d="M63.42 103.99 50 111.73 3.23 84.73 3.23 30.73 50 3.73 96.77 30.73 96.77 84.73 83.34 92.49"/><path stroke-width="11.5" stroke-linecap="butt" d="M54.24 82.28 50 84.73 26.62 71.23 26.62 44.23 50 30.73 73.38 44.23 73.38 71.23 69.14 73.69"/><path stroke-width="11.5" d="M56 68.13 77.5 105.37"/></g></svg>Ayberk İlbaş</a>
-<a class="back" href="../../#writing">Tüm yazılar</a>
+<a class="brand" href="../../"><svg viewBox="0 0 100 115.47" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="86" y2="110"><stop offset="0" stop-color="#c9b8ff"/><stop offset=".5" stop-color="#ff7aa0"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="5" d="M63.42 103.99 50 111.73 3.23 84.73 3.23 30.73 50 3.73 96.77 30.73 96.77 84.73 83.34 92.49"/><path stroke-width="11.5" stroke-linecap="butt" d="M54.24 82.28 50 84.73 26.62 71.23 26.62 44.23 50 30.73 73.38 44.23 73.38 71.23 69.14 73.69"/><path stroke-width="11.5" d="M56 68.13 77.5 105.37"/></g></svg><span>Ayberk İlbaş</span></a>
+<div class="tbar">
+<a class="back" href="../../#writing"><span data-l="tr">Tüm yazılar</span><span data-l="en">All posts</span></a>
+<div class="lang" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr" aria-pressed="true" lang="tr">TR</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+</div>
 </header>
 <main>
 <article>
-<p class="meta"><time datetime="2026-12-18">18 Aralık 2026</time> · 3 dakikalık okuma</p>
-<h1>Bu site nasıl korunuyor?</h1>
-<p class="lead">Bir pentest uzmanının sitesi, başkalarına önerdiği temel güvenlik ayarlarını önce kendisi uygulamalı. Bu yazıda bu sitede neleri açtığımı, neden öyle yaptığımı ve GitHub Pages'in nerede sınır koyduğunu anlatıyorum.</p>
+<p class="meta"><time datetime="2026-12-18"><span data-l="tr">18 Aralık 2026</span><span data-l="en">18 December 2026</span></time> · <span data-l="tr">3 dakikalık okuma</span><span data-l="en">3 min read</span></p>
+<h1><span data-l="tr">Bu site nasıl korunuyor?</span><span data-l="en">How is this site protected?</span></h1>
+<p class="lead" data-l="tr">Bir pentest uzmanının sitesi, başkalarına önerdiği temel güvenlik ayarlarını önce kendisi uygulamalı. Bu yazıda bu sitede neleri açtığımı, neden öyle yaptığımı ve GitHub Pages'in nerede sınır koyduğunu anlatıyorum.</p>
+<p class="lead" data-l="en">A pentester's website should be the first to apply the basic security settings they recommend to others. In this post I explain what I turned on for this site, why I did it that way, and where GitHub Pages draws the line.</p>
 <ul class="tags"><li>CSP</li><li>security.txt</li><li>GitHub Pages</li></ul>
 
-<h2>Sıkı bir içerik güvenlik politikası</h2>
+<nav class="toc" aria-labelledby="toc-h">
+<p id="toc-h"><span data-l="tr">Bu yazıda</span><span data-l="en">In this post</span></p>
+<ol data-l="tr"><li><a href="#csp">Sıkı bir içerik güvenlik politikası</a></li><li><a href="#security-txt">security.txt</a></li><li><a href="#cerez-yok">Çerez yok, izleyici yok</a></li><li><a href="#sinirlar">GitHub Pages'in sınırları</a></li></ol>
+<ol data-l="en"><li><a href="#en-csp">A strict Content Security Policy</a></li><li><a href="#en-security-txt">security.txt</a></li><li><a href="#en-cookies">No cookies, no trackers</a></li><li><a href="#en-limits">The limits of GitHub Pages</a></li></ol>
+</nav>
+
+<div data-l="tr">
+<h2 id="csp">Sıkı bir içerik güvenlik politikası</h2>
 <p>İçerik güvenlik politikası (CSP), tarayıcıya sayfada hangi kaynakların yüklenip çalışabileceğini söyleyen bir kural listesi. Sayfada XSS gibi bir açık olsa bile saldırganın eklediği betiğin çalışmasını engelleyebiliyor.</p>
 <p>GitHub Pages HTTP başlıklarını değiştirmeye izin vermiyor. Bu yüzden politikayı sayfanın içine bir <code>meta</code> etiketiyle koydum:</p>
-<pre><code><span class="k">default-src</span> 'none';
+<pre data-label="Content-Security-Policy"><code><span class="k">default-src</span> 'none';
 <span class="k">script-src</span> 'sha256-…' 'sha256-…';
 <span class="k">style-src</span> 'self' 'unsafe-inline';
 <span class="k">font-src</span> 'self';
@@ -100,13 +144,13 @@ footer p{margin:0}
 <li><b>Bilerek verdiğim bir ödün.</b> Stillerde <code>'unsafe-inline'</code> duruyor, çünkü sayfanın stilleri ve bazı bölümlerin ışık ayarları satır içinde yazılı. Stil enjeksiyonu, betik çalıştırmaya göre çok daha sınırlı bir risk.</li>
 </ul>
 
-<h2>security.txt</h2>
+<h2 id="security-txt">security.txt</h2>
 <p>RFC 9116, bir sitede açık bulan birinin kime yazacağını bilmesi için standart bir dosya tanımlıyor: <a href="../../.well-known/security.txt">/.well-known/security.txt</a>. Benimkinde iletişim adresi, tercih ettiğim diller ve dosyanın geçerlilik tarihi var. Bug bounty yapan biri olarak, açık bildirmek isteyen birinin muhatap aramakla uğraşmaması gerektiğini düşünüyorum.</p>
 
-<h2>Çerez yok, izleyici yok</h2>
+<h2 id="cerez-yok">Çerez yok, izleyici yok</h2>
 <p>Sitede çerez ya da analiz betiği yok. Tarayıcında yalnızca dört küçük bilgi tutuluyor: seçtiğin dil ve tema, gizli CTF'te bulduğun bayraklar ve açılış animasyonunu bu oturumda görüp görmediğin. Hepsi tarayıcının kendi deposunda (<code>localStorage</code> ve <code>sessionStorage</code>) kalıyor, hiçbir sunucuya gönderilmiyor. Çevrimdışı mod için sayfalar ve yazı tipleri tarayıcının önbelleğine de kaydediliyor. Yazı tiplerini de sitenin kendisinden sunduğum için sayfa başka hiçbir sunucuya istek göndermiyor.</p>
 
-<h2>GitHub Pages'in sınırları</h2>
+<h2 id="sinirlar">GitHub Pages'in sınırları</h2>
 <p>Her şeyi çözemedim ve bunu açıkça yazmak istiyorum:</p>
 <ul class="list">
 <li><b>Başlık ekleyemiyorum.</b> Sayfanın başka sitelere gömülmesini engelleyen <code>frame-ancestors</code> kuralı meta etiketiyle çalışmıyor. Bu yüzden tıklama korsanlığına (clickjacking) karşı tam bir koruma yok. Sitede giriş ya da form olmadığı için bu riski kabul edilebilir buluyorum.</li>
@@ -116,9 +160,120 @@ footer p{margin:0}
 <div class="note">
 <p>Bu ayarların hiçbiri sitenin açıksız olduğunu garanti etmiyor, yalnızca saldırganın işini zorlaştırıyor. Bir açık bulursan security.txt'deki adresten bana yazarsan çok sevinirim. Bu arada sitede birkaç bayrak da sakladım: ana sayfada terminali açıp <code>ctf</code> yazmak iyi bir başlangıç.</p>
 </div>
+</div>
+
+<div data-l="en">
+<h2 id="en-csp">A strict Content Security Policy</h2>
+<p>A Content Security Policy (CSP) is a list of rules that tells the browser which resources may load and run on a page. Even if the page has a hole such as XSS, it can stop a script injected by an attacker from running.</p>
+<p>GitHub Pages doesn't let you change HTTP headers, so I put the policy inside the page with a <code>meta</code> tag:</p>
+<pre data-label="Content-Security-Policy"><code><span class="k">default-src</span> 'none';
+<span class="k">script-src</span> 'sha256-…' 'sha256-…';
+<span class="k">style-src</span> 'self' 'unsafe-inline';
+<span class="k">font-src</span> 'self';
+<span class="k">img-src</span> 'self' data:;
+<span class="k">worker-src</span> 'self'; <span class="k">manifest-src</span> 'self';
+<span class="k">base-uri</span> 'none'; <span class="k">form-action</span> 'none'; <span class="k">object-src</span> 'none'</code></pre>
+<ul class="list">
+<li><b>Everything is forbidden first.</b> With <code>default-src 'none'</code> nothing is allowed by default; I opened only what's needed, one by one.</li>
+<li><b>Scripts are allowed by hash.</b> Instead of <code>'unsafe-inline'</code> I used SHA-256 hashes. The hash of every inline script on the page is written in the policy. If a single character of a script changes, the browser won't run it. A small Python script recalculates the hashes after every change.</li>
+<li><b>A compromise I made on purpose.</b> <code>'unsafe-inline'</code> stays for styles, because the page's styles and the lighting settings of some sections are written inline. Style injection is a far more limited risk than running scripts.</li>
+</ul>
+
+<h2 id="en-security-txt">security.txt</h2>
+<p>RFC 9116 defines a standard file so that someone who finds a hole on a site knows whom to write to: <a href="../../.well-known/security.txt">/.well-known/security.txt</a>. Mine lists a contact address, the languages I prefer and the date the file expires. As someone who does bug bounty, I think a person who wants to report a vulnerability shouldn't have to go looking for a contact.</p>
+
+<h2 id="en-cookies">No cookies, no trackers</h2>
+<p>There are no cookies or analytics scripts on the site. Your browser keeps only four small pieces of information: the language and theme you chose, the flags you found in the hidden CTF, and whether you've seen the intro animation in this session. All of them stay in your browser's own storage (<code>localStorage</code> and <code>sessionStorage</code>) and are never sent to any server. For offline mode, pages and fonts are also saved in the browser's cache. Since I serve the fonts from the site itself too, the page sends no requests to any other server.</p>
+
+<h2 id="en-limits">The limits of GitHub Pages</h2>
+<p>I couldn't solve everything, and I want to say so openly:</p>
+<ul class="list">
+<li><b>I can't add headers.</b> The <code>frame-ancestors</code> rule, which stops the page from being embedded in other sites, doesn't work in a meta tag. So there's no complete protection against clickjacking. Since the site has no login or forms, I find this risk acceptable.</li>
+<li><b>HTTPS comes from GitHub.</b> github.io addresses only open over HTTPS, and GitHub manages the certificate.</li>
+</ul>
+
+<div class="note">
+<p>None of these settings guarantees that the site has no holes; they only make an attacker's job harder. If you find one, I'd be very glad if you wrote to me at the address in security.txt. By the way, I've hidden a few flags on the site as well: opening the terminal on the home page and typing <code>ctf</code> is a good start.</p>
+</div>
+</div>
 </article>
 </main>
-<footer><p>© 2026 Ayberk İlbaş · QSGAI · <a href="../../">Ana sayfa</a></p></footer>
+<footer><p>© 2026 Ayberk İlbaş · QSGAI · <a href="../../"><span data-l="tr">Ana sayfa</span><span data-l="en">Home</span></a></p></footer>
+<script>
+{
+const d = document.documentElement;
+const T = { tr: "Bu site nasıl korunuyor? · Ayberk İlbaş", en: "How is this site protected? · Ayberk İlbaş" };
+const C = { tr: ["Kopyala", "Kopyalandı"], en: ["Copy", "Copied"] };
+const btns = [...document.querySelectorAll("[data-lang]")];
+const cps = [];
+let links = [];
+const cur = () => d.lang === "en" ? "en" : "tr";
+// Highlight the section being read in the table of contents.
+const spy = () => {
+  let on = null;
+  links.forEach(([a, h]) => { if (h.getBoundingClientRect().top < innerHeight * .3) on = a; });
+  if (links.length && innerHeight + scrollY >= d.scrollHeight - 4) on = links[links.length - 1][0];
+  links.forEach(([a]) => { if (a === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+};
+const setLang = (l, save) => {
+  l = l === "en" ? "en" : "tr";
+  d.lang = l;
+  document.title = T[l];
+  btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  cps.forEach(b => { b.textContent = C[l][0]; b.classList.remove("ok"); });
+  if (save) try { localStorage.setItem("ai-site-lang", l); } catch (e) {}
+  links = [...document.querySelectorAll(`.toc ol[data-l="${l}"] a`)].map(a => [a, document.getElementById(a.hash.slice(1))]).filter(x => x[1]);
+  spy();
+};
+// A copy button above every code block.
+document.querySelectorAll("article pre").forEach(pre => {
+  const box = document.createElement("div");
+  const bar = document.createElement("div");
+  const name = document.createElement("span");
+  const b = document.createElement("button");
+  box.className = "codebox";
+  bar.className = "cbar";
+  name.textContent = pre.dataset.label || "";
+  b.type = "button";
+  b.className = "cp";
+  let t = 0;
+  b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(pre.innerText.trim());
+      b.textContent = C[cur()][1];
+      b.classList.add("ok");
+    } catch (e) {
+      getSelection().selectAllChildren(pre);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (x) {}
+      if (ok) { b.textContent = C[cur()][1]; b.classList.add("ok"); }
+    }
+    clearTimeout(t);
+    t = setTimeout(() => { b.textContent = C[cur()][0]; b.classList.remove("ok"); }, 2000);
+  });
+  bar.append(name, b);
+  pre.before(box);
+  box.append(bar, pre);
+  cps.push(b);
+});
+let first = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+try { first = localStorage.getItem("ai-site-lang") || first; } catch (e) {}
+setLang(first, false);
+btns.forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+// Reading progress bar.
+const prog = document.querySelector(".prog");
+let q = 0;
+const progress = () => {
+  q = 0;
+  const max = d.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0})`;
+  spy();
+};
+addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(progress); }, { passive: true });
+addEventListener("resize", progress);
+progress();
+}
+</script>
 <script>if("serviceWorker"in navigator&&/^(ayberkilbas00\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(function(){})</script>
 </body>
 </html>
