@@ -5,6 +5,7 @@ Kişisel tanıtım sitem · My personal site: https://ayberkilbas00.github.io/
 Statik bir site (HTML, CSS, JavaScript), Türkçe ve İngilizce. Derleme adımı yok.
 
 - `index.html`: sayfanın tamamı (15 Aralık–6 Ocak arasında yılbaşı modu kendiliğinden açılır). Ctrl + K komut paletini açar; sayfanın altındaki "Röntgen" bağlantısı sayfanın ölçümlerini gösterir. Tema, ziyaretçi seçmediyse saatine göre değişir (gündüz Şafak, akşam ve gece Gece).
+- Kapaktaki yıldızlar gerçek: parlak yıldızların J2000 konumları, sayfanın açıldığı ana ve İzmir'e göre çizilir. Aurora fare, dokunma ve kaydırmayla dalgalanır. Cam küre (QSGAI logosu) sürüklenince döner, tıklanınca içinde kar yağar. Hepsi `index.html` içindeki WebGL ve canvas koduyla çizilir.
 - `yazilar/`: yazılar (Türkçe ve İngilizce, her yazının kendi `og.jpg` paylaşım kartı var); `feed.xml`: RSS beslemesi
 - `simdi/`: Şimdi sayfası, şu sıralar neyle uğraştığım
 - `404.html`: bulunamayan sayfalar için özel sayfa
