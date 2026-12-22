@@ -1,7 +1,7 @@
 // Çevrimdışı mod: sayfalar önce ağdan, ağ yoksa önbellekten gelir; yazı tipleri ve ikonlar önce önbellekten.
 // Offline mode: pages come from the network first and from the cache when offline; fonts and icons cache first.
 // Yazı tipi ya da ikon değişince V'yi artır / bump V when a font or icon changes.
-const V = "ai-2026-12-22-1";
+const V = "ai-2026-12-22-2";
 const CORE = [
   "/",
   "/yazilar/bu-site-nasil-korunuyor/",

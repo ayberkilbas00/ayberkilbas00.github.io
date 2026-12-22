@@ -6,6 +6,7 @@ Statik bir site (HTML, CSS, JavaScript), Türkçe ve İngilizce. Derleme adımı
 
 - `index.html`: sayfanın tamamı (15 Aralık–6 Ocak arasında yılbaşı modu kendiliğinden açılır). Ctrl + K komut paletini açar; sayfanın altındaki "Röntgen" bağlantısı sayfanın ölçümlerini gösterir. Tema, ziyaretçi seçmediyse saatine göre değişir (gündüz Şafak, akşam ve gece Gece).
 - Kapaktaki yıldızlar gerçek: parlak yıldızların J2000 konumları, sayfanın açıldığı ana ve İzmir'e göre çizilir. Aurora fare, dokunma ve kaydırmayla dalgalanır. Cam küre (QSGAI logosu) sürüklenince döner, tıklanınca içinde kar yağar. Hepsi `index.html` içindeki WebGL ve canvas koduyla çizilir.
+- Sayfada menü çubuğu yok, yerine Büyük Kepçe var: yedi yıldızı yedi bölüme gider. Kapakta küreyi taşır, sayfa kayınca küçülüp nerede olunduğunu gösterir, tıklanınca bütün gökyüzünü kaplar. Biçimi gerçek yıldız koordinatlarından gelir, ekrandaki yeri gelmez.
 - `yazilar/`: yazılar (Türkçe ve İngilizce, her yazının kendi `og.jpg` paylaşım kartı var); `feed.xml`: RSS beslemesi
 - `simdi/`: Şimdi sayfası, şu sıralar neyle uğraştığım
 - `404.html`: bulunamayan sayfalar için özel sayfa
